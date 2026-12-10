@@ -1,0 +1,2129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ஸ்ரீ விநாயகர் கோவில் | Sri Vinayagar Kovil – Poojai Accounts 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Tamil:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Tamil', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            temple: {
+              maroon: '#5E1914',
+              deep: '#7C2618',
+              saffron: '#D95D14',
+              gold: '#F59E0B',
+              ivory: '#FFFDF9',
+              cream: '#FDF6EC',
+              sand: '#F5EBE0',
+              emerald: '#0F766E',
+              ruby: '#B91C1C',
+              ink: '#1E293B'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+    html.elder-mode {
+      font-size: 19px;
+    }
+    body {
+      background-color: #FDF8F2;
+      color: #1E293B;
+    }
+    /* High-contrast focus rings for keyboard & elder accessibility */
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid #D95D14;
+      outline-offset: 2px;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F5EBE0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C29B70;
+      border-radius: 9999px;
+    }
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl {
+        box-shadow: none !important;
+      }
+      .print-card {
+        border: 1px solid #CBD5E1 !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-amber-200 selection:text-amber-950">
+
+  <!-- TOP ACCESSIBILITY & STATUS BAR -->
+  <div class="bg-[#3E100C] text-amber-50 border-b border-amber-900/50 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Live Sync & Role Status Pill -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <span id="connectionBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-amber-900/70 text-amber-100 border border-amber-500/40">
+          <span id="connectionDot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+          <span id="connectionText">Local Preview Mode</span>
+        </span>
+        <span id="roleBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-emerald-950/80 text-emerald-200 border border-emerald-500/40">
+          👁️ Public View (Read-Only / பார்வையாளர்)
+        </span>
+      </div>
+
+      <!-- Elder Font Toggle & Cloud / Admin Controls -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btnElderToggle" type="button" onclick="toggleElderMode()"
+          class="min-h-[40px] px-3.5 py-1.5 rounded-xl bg-amber-100/15 hover:bg-amber-100/25 text-amber-50 font-bold text-sm border border-amber-300/30 transition flex items-center gap-1.5"
+          title="Increase text size for easy reading">
+          <span class="text-base font-extrabold">A+</span>
+          <span id="elderToggleLabel">Large Text</span>
+        </button>
+
+        <button id="btnCloudSetup" type="button" onclick="openSetupModal()"
+          class="min-h-[40px] px-3.5 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 font-bold text-sm border border-amber-400/40 transition flex items-center gap-1.5">
+          ☁️ <span>Cloud & 4-Admin Setup</span>
+        </button>
+
+        <button id="btnAdminAuth" type="button" onclick="openAuthModal()"
+          class="min-h-[40px] px-4 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-stone-950 font-extrabold text-sm shadow transition flex items-center gap-1.5">
+          🔐 <span id="adminAuthLabel">Admin Login (Committee)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEMPLE HERO HEADER -->
+  <header class="bg-gradient-to-br from-[#5E1914] via-[#8A2C17] to-[#D95D14] text-white shadow-lg relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-7 sm:py-9 relative z-10">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div class="text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-amber-200/30 text-amber-100 text-sm font-bold mb-3">
+            <span>🙏 🪔 🙏</span>
+            <span>20 December 2026 · Poojai Accounts & Transparency Portal</span>
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-black tracking-tight leading-tight text-white drop-shadow-sm">
+            ஸ்ரீ விநாயகர் கோவில்
+          </h1>
+          <p class="text-xl sm:text-2xl font-extrabold text-amber-200 mt-0.5">
+            Sri Vinayagar Kovil – Poojai Accounts 2026
+          </p>
+          <p class="text-sm sm:text-base text-amber-100/90 mt-2 max-w-2xl mx-auto lg:mx-0 font-medium">
+            வரவு மற்றும் செலவு கணக்குகள் · Real-time transparent accounting for devotees & committee members.
+          </p>
+        </div>
+
+        <!-- Quick Action Toolbar -->
+        <div class="flex flex-wrap items-center justify-center lg:justify-end gap-2.5 no-print">
+          <button type="button" onclick="exportBackup()"
+            class="min-h-[46px] px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm border border-white/25 backdrop-blur-sm transition flex items-center gap-2">
+            ⬇️ <span>Export JSON</span>
+          </button>
+          <button id="btnImportTrigger" type="button" onclick="triggerImportBackup()"
+            class="min-h-[46px] px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm border border-white/25 backdrop-blur-sm transition flex items-center gap-2">
+            ⬆️ <span>Import Backup</span>
+          </button>
+          <input id="importFile" type="file" accept=".json" class="hidden" onchange="importBackup(event)" />
+          <button type="button" onclick="window.print()"
+            class="min-h-[46px] px-4 py-2.5 rounded-xl bg-white text-[#5E1914] hover:bg-amber-50 font-extrabold text-sm shadow-md transition flex items-center gap-2">
+            🖨️ <span>Print Summary</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN NAVIGATION TABS -->
+  <div class="bg-white border-b border-amber-200/80 sticky top-0 z-30 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <nav class="flex overflow-x-auto gap-2 py-2.5" aria-label="Main Sections">
+        <button type="button" data-tab="dashboard" class="tab-btn active min-h-[48px] px-4 sm:px-5 py-2.5 rounded-xl font-extrabold text-sm sm:text-base whitespace-nowrap transition flex items-center gap-2 bg-[#5E1914] text-white shadow-sm">
+          <span>📊</span>
+          <span>Dashboard <span class="hidden sm:inline font-semibold opacity-90">(முகப்பு)</span></span>
+        </button>
+        <button type="button" data-tab="contributions" class="tab-btn min-h-[48px] px-4 sm:px-5 py-2.5 rounded-xl font-extrabold text-sm sm:text-base whitespace-nowrap transition flex items-center gap-2 bg-amber-50/80 text-stone-700 hover:bg-amber-100 border border-amber-200/70">
+          <span>🙏</span>
+          <span>Contributions <span class="hidden sm:inline font-semibold opacity-80">(வரவு)</span></span>
+          <span id="tabCountContrib" class="ml-1 px-2 py-0.5 text-xs rounded-full bg-emerald-100 text-emerald-800 font-bold">0</span>
+        </button>
+        <button type="button" data-tab="expenses" class="tab-btn min-h-[48px] px-4 sm:px-5 py-2.5 rounded-xl font-extrabold text-sm sm:text-base whitespace-nowrap transition flex items-center gap-2 bg-amber-50/80 text-stone-700 hover:bg-amber-100 border border-amber-200/70">
+          <span>🧾</span>
+          <span>Expenses <span class="hidden sm:inline font-semibold opacity-80">(செலவு)</span></span>
+          <span id="tabCountExpense" class="ml-1 px-2 py-0.5 text-xs rounded-full bg-rose-100 text-rose-800 font-bold">0</span>
+        </button>
+        <button type="button" data-tab="reports" class="tab-btn min-h-[48px] px-4 sm:px-5 py-2.5 rounded-xl font-extrabold text-sm sm:text-base whitespace-nowrap transition flex items-center gap-2 bg-amber-50/80 text-stone-700 hover:bg-amber-100 border border-amber-200/70">
+          <span>📈</span>
+          <span>Reports <span class="hidden sm:inline font-semibold opacity-80">(அறிக்கை)</span></span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- READ-ONLY / ADMIN STATUS BANNER -->
+  <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-5 no-print">
+    <div id="accessNoticeBanner" class="rounded-2xl bg-amber-50 border-2 border-amber-300/80 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+      <div class="flex items-start sm:items-center gap-3">
+        <span class="text-2xl shrink-0">🛡️</span>
+        <div>
+          <p class="font-extrabold text-amber-950 text-sm sm:text-base" id="accessNoticeTitle">
+            Public Transparency Mode · அனைவரும் பார்க்கலாம் (Read-Only)
+          </p>
+          <p class="text-xs sm:text-sm text-amber-900/85 mt-0.5" id="accessNoticeDesc">
+            All devotees can view live collections, expenses, and print receipts. Only the 4 authorized temple committee admins can add or edit entries.
+          </p>
+        </div>
+      </div>
+      <button type="button" onclick="openAuthModal()" id="bannerLoginBtn"
+        class="min-h-[44px] px-4 py-2 rounded-xl bg-[#5E1914] hover:bg-[#7C2618] text-white font-bold text-sm whitespace-nowrap transition self-start sm:self-center">
+        🔐 Committee Admin Login
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 space-y-6">
+
+    <!-- ==================== 1. DASHBOARD SECTION ==================== -->
+    <section id="dashboard" class="space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black text-[#5E1914]">📊 Financial Overview · நிதி நிலை சுருக்கம்</h2>
+          <p class="text-sm text-stone-600">Clear, real-time summary of temple funds for all devotees</p>
+        </div>
+        <span id="balanceStatusBadge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-extrabold bg-emerald-100 text-emerald-900 border border-emerald-300">
+          ✅ Surplus Balance / கையிருப்பு
+        </span>
+      </div>
+
+      <!-- 4 HERO KPI CARDS -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Total Contributions -->
+        <div class="print-card bg-white rounded-2xl p-5 border-2 border-emerald-200 shadow-sm relative overflow-hidden">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-extrabold uppercase tracking-wide text-emerald-800">Total Contributions</span>
+            <span class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl">💰</span>
+          </div>
+          <p class="text-xs font-semibold text-stone-500 mt-0.5">மொத்த வரவு (Collection)</p>
+          <div id="totalIncome" class="text-2xl sm:text-3xl font-black text-emerald-700 mt-3 break-words">₹0</div>
+          <div id="contributionCount" class="text-sm font-semibold text-stone-600 mt-2">0 entries</div>
+        </div>
+
+        <!-- Total Expenses -->
+        <div class="print-card bg-white rounded-2xl p-5 border-2 border-rose-200 shadow-sm relative overflow-hidden">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-extrabold uppercase tracking-wide text-rose-800">Total Expenses</span>
+            <span class="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center text-xl">🧾</span>
+          </div>
+          <p class="text-xs font-semibold text-stone-500 mt-0.5">மொத்த செலவு (Spent)</p>
+          <div id="totalExpense" class="text-2xl sm:text-3xl font-black text-rose-700 mt-3 break-words">₹0</div>
+          <div id="expenseCount" class="text-sm font-semibold text-stone-600 mt-2">0 entries</div>
+        </div>
+
+        <!-- Available Balance -->
+        <div class="print-card bg-white rounded-2xl p-5 border-2 border-amber-300 shadow-sm relative overflow-hidden">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-extrabold uppercase tracking-wide text-amber-900">Available Balance</span>
+            <span class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-xl">🏦</span>
+          </div>
+          <p class="text-xs font-semibold text-stone-500 mt-0.5">தற்போதைய கையிருப்பு</p>
+          <div id="balance" class="text-2xl sm:text-3xl font-black text-emerald-700 mt-3 break-words">₹0</div>
+          <div id="balanceSubtext" class="text-sm font-semibold text-stone-600 mt-2">Collection minus expenses</div>
+        </div>
+
+        <!-- Unique Contributors -->
+        <div class="print-card bg-white rounded-2xl p-5 border-2 border-orange-200 shadow-sm relative overflow-hidden">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-extrabold uppercase tracking-wide text-orange-900">Contributors</span>
+            <span class="w-10 h-10 rounded-xl bg-orange-100 text-orange-700 flex items-center justify-center text-xl">🙏</span>
+          </div>
+          <p class="text-xs font-semibold text-stone-500 mt-0.5">நன்கொடையாளர்கள்</p>
+          <div id="donorCount" class="text-2xl sm:text-3xl font-black text-[#D95D14] mt-3">0</div>
+          <div class="text-sm font-semibold text-stone-600 mt-2">Devotees & Families</div>
+        </div>
+      </div>
+
+      <!-- VISUAL FUND UTILIZATION METER + SVG DONUT CHART -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Visual Income vs Expense Meter -->
+        <div class="print-card lg:col-span-7 bg-white rounded-2xl p-6 border border-amber-200/90 shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="text-lg font-extrabold text-[#5E1914] flex items-center gap-2">
+              <span>⚖️</span>
+              <span>Income vs. Expenses · வரவு செலவு ஒப்பீடு</span>
+            </h3>
+            <p class="text-sm text-stone-600 mt-1">Simple visual comparison of total funds collected versus utilized</p>
+            <div id="incomeExpenseBars" class="mt-5 space-y-4"></div>
+          </div>
+
+          <!-- General vs Purpose-Specific Split Callout -->
+          <div class="mt-6 pt-4 border-t border-stone-200 grid grid-cols-1 sm:grid-cols-2 gap-3" id="fundSplitCards"></div>
+        </div>
+
+        <!-- SVG Expense Donut Chart -->
+        <div class="print-card lg:col-span-5 bg-white rounded-2xl p-6 border border-amber-200/90 shadow-sm flex flex-col">
+          <h3 class="text-lg font-extrabold text-[#5E1914] flex items-center gap-2">
+            <span>🍩</span>
+            <span>Expense Distribution · செலவு பிரிவுகள்</span>
+          </h3>
+          <p class="text-sm text-stone-600 mt-1">Visual share of each poojai expense category</p>
+          <div id="expenseDonutContainer" class="flex-1 flex flex-col items-center justify-center my-4"></div>
+        </div>
+      </div>
+
+      <!-- TOP CONTRIBUTORS LEADERBOARD & EXPENSE CATEGORY BARS -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="print-card bg-white rounded-2xl p-6 border border-amber-200/90 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-lg font-extrabold text-[#5E1914] flex items-center gap-2">
+                <span>🏆</span>
+                <span>Top Contributors · முக்கிய நன்கொடையாளர்கள்</span>
+              </h3>
+              <p class="text-sm text-stone-600">Recognized with gratitude for their devotion</p>
+            </div>
+          </div>
+          <div id="topDonors" class="divide-y divide-stone-100"></div>
+        </div>
+
+        <div class="print-card bg-white rounded-2xl p-6 border border-amber-200/90 shadow-sm">
+          <div class="mb-4">
+            <h3 class="text-lg font-extrabold text-[#5E1914] flex items-center gap-2">
+              <span>🧾</span>
+              <span>Expense Breakdown · செலவு விவரம்</span>
+            </h3>
+            <p class="text-sm text-stone-600">Category-wise spending progress</p>
+          </div>
+          <div id="dashboardCategories" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- SPONSORSHIP BY PURPOSE -->
+      <div class="print-card bg-white rounded-2xl p-6 border border-amber-200/90 shadow-sm">
+        <div class="mb-4">
+          <h3 class="text-lg font-extrabold text-[#5E1914] flex items-center gap-2">
+            <span>🎯</span>
+            <span>Sponsorship by Purpose · உபயம் & பொது நிதி விவரம்</span>
+          </h3>
+          <p class="text-sm text-stone-600">Shows contributions assigned to specific poojai purposes alongside General Fund contributions.</p>
+        </div>
+        <div id="dashboardSponsors" class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. CONTRIBUTIONS SECTION ==================== -->
+    <section id="contributions" class="hidden space-y-6">
+      <!-- ADMIN-ONLY CONTRIBUTION ENTRY FORM -->
+      <div id="contributionAdminCard" class="bg-white rounded-2xl p-6 border-2 border-amber-300 shadow-sm no-print">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-xl font-black text-[#5E1914]">➕ Record a Contribution · புதிய வரவு பதிவு</h2>
+            <p class="text-sm text-stone-600">Assign to General Fund, one specific purpose, or split across multiple purposes.</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold">✍️ Committee Admin Active</span>
+        </div>
+
+        <div class="rounded-xl bg-amber-50 border border-amber-200 p-3.5 text-sm text-amber-950 mb-5 flex items-center gap-2.5">
+          <span>💡</span>
+          <span>The purpose allocation amounts must add up exactly to the <strong>Total Contribution (₹)</strong>.</span>
+        </div>
+
+        <form id="contributionForm" class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div>
+              <label for="donorName" class="block text-sm font-extrabold text-stone-700 mb-1.5">Contributor Name * (பெயர்)</label>
+              <input id="donorName" required placeholder="Enter full name"
+                class="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border-2 border-stone-300 bg-white text-stone-900 font-medium" />
+            </div>
+            <div>
+              <label for="donorPhone" class="block text-sm font-extrabold text-stone-700 mb-1.5">Mobile Number (கைபேசி)</label>
+              <input id="donorPhone" placeholder="Optional (e.g. 98765 43210)"
+                class="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border-2 border-stone-300 bg-white text-stone-900 font-medium" />
+            </div>
+            <div>
+              <label for="donationDate" class="block text-sm font-extrabold text-stone-700 mb-1.5">Date * (தேதி)</label>
+              <input id="donationDate" type="date" required
+                class="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border-2 border-stone-300 bg-white text-stone-900 font-medium" />
+            </div>
+            <div>
+              <label for="donationAmount" class="block text-sm font-extrabold text-stone-700 mb-1.5">Total Contribution (₹) * (தொகை)</label>
+              <input id="donationAmount" type="number" min="1" step="0.01" required placeholder="e.g. 5000"
+                class="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border-2 border-stone-300 bg-white text-stone-900 font-bold text-lg" />
+            </div>
+            <div>
+              <label for="paymentMode" class="block text-sm font-extrabold text-stone-700 mb-1.5">Payment Method (செலுத்தும் முறை)</label>
+              <select id="paymentMode"
+                class="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border-2 border-stone-300 bg-white text-stone-900 font-medium">
+                <option>Cash</option>
+                <option>GPay</option>
+                <option>PhonePe</option>
+                <option>UPI / QR</option>
+                <option>Bank Transfer</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div>
+              <label for="donationNote" class="block text-sm font-extrabold text-stone-700 mb-1.5">Note / Reference (குறிப்பு)</label>
+              <input id="donationNote" placeholder="Optional details or Gothram/Nakshatram"
+                class="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border-2 border-stone-300 bg-white text-stone-900 font-medium" />
+            </div>
+          </div>
+
+          <!-- Split Allocations Box -->
+          <div class="rounded-2xl bg-stone-50 border border-stone-200 p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 class="text-base font-extrabold text-[#5E1914]">🎯 Allocate Purpose · உபய பிரிவு</h3>
+              <span id="allocationTotal" class="text-sm sm:text-base font-extrabold px-3 py-1 rounded-lg bg-white border border-stone-200">Allocated: ₹0</span>
+            </div>
+            <div id="allocations" class="space-y-3"></div>
+            <div class="mt-3 flex flex-wrap items-center gap-3">
+              <button type="button" onclick="addAllocation()"
+                class="min-h-[44px] px-4 py-2 rounded-xl bg-white hover:bg-amber-50 text-[#5E1914] font-extrabold text-sm border-2 border-amber-300 transition">
+                ＋ Add Another Purpose
+              </button>
+              <button type="button" onclick="autoFillSingleAllocation()"
+                class="min-h-[44px] px-4 py-2 rounded-xl bg-amber-100/70 hover:bg-amber-100 text-amber-950 font-bold text-sm transition">
+                ⚡ Match Full Amount to 1st Row
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button type="submit"
+              class="min-h-[50px] px-6 py-3 rounded-xl bg-gradient-to-r from-[#D95D14] to-[#B4460B] hover:brightness-105 text-white font-extrabold text-base shadow-md transition">
+              ✅ Save Contribution & Open Receipt
+            </button>
+            <button type="button" onclick="resetContributionForm()"
+              class="min-h-[50px] px-5 py-3 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-800 font-bold text-base transition">
+              Clear Form
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- CONTRIBUTION REGISTER (PUBLICLY VISIBLE WITH SEARCH & FILTER) -->
+      <div class="print-card bg-white rounded-2xl p-6 border border-amber-200/90 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
+          <div>
+            <h3 class="text-xl font-black text-[#5E1914]">📜 Contribution Register · வரவு பதிவேடு</h3>
+            <p class="text-sm text-stone-600">Search by devotee name, receipt number, or filter by purpose</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 no-print">
+            <input id="contribSearch" type="search" oninput="render()" placeholder="🔍 Search name or receipt..."
+              class="min-h-[44px] px-3.5 py-2 rounded-xl border border-stone-300 text-sm font-medium w-full sm:w-56" />
+            <select id="contribPurposeFilter" onchange="render()"
+              class="min-h-[44px] px-3.5 py-2 rounded-xl border border-stone-300 text-sm font-medium w-full sm:w-48">
+              <option value="">All Purposes</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-stone-200">
+          <table class="w-full text-left border-collapse min-w-[720px]">
+            <thead>
+              <tr class="bg-amber-50/90 border-b border-amber-200 text-xs font-extrabold uppercase tracking-wider text-stone-700">
+                <th class="py-3.5 px-4">Receipt</th>
+                <th class="py-3.5 px-4">Contributor</th>
+                <th class="py-3.5 px-4">Date</th>
+                <th class="py-3.5 px-4">Amount</th>
+                <th class="py-3.5 px-4">Purpose Allocation</th>
+                <th class="py-3.5 px-4">Payment</th>
+                <th class="py-3.5 px-4 text-right no-print">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="contributionRows" class="divide-y divide-stone-100 text-sm sm:text-base"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. EXPENSES SECTION ==================== -->
+    <section id="expenses" class="hidden space-y-6">
+      <!-- ADMIN-ONLY EXPENSE ENTRY FORM -->
+      <div id="expenseAdminCard" class="bg-white rounded-2xl p-6 border-2 border-amber-300 shadow-sm no-print">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-xl font-black text-[#5E1914]">🧾 Record Poojai Expense · புதிய செலவு பதிவு</h2>
+            <p class="text-sm text-stone-600">Record temple poojai expenses with vendor and bill details</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold">✍️ Committee Admin Active</span>
+        </div>
+
+        <form id="expenseForm" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div>
+              <label for="expenseItem" class="block text-sm font-extrabold text-stone-700 mb-1.5">Expense Description * (விவரம்)</label>
+              <input id="expenseItem" required placeholder="e.g. Jasmine & Lotus Garlands"
+                class="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border-2 border-stone-300 bg-white text-stone-900 font-medium" />
+            </div>
+            <div>
+              <label for="expenseVendor" class="block text-sm font-extrabold text-stone-700 mb-1.5">Shop / Paid To (கடை / நபர்)</label>
+              <input id="expenseVendor" placeholder="Vendor or person name"
+                class="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border-2 border-stone-300 bg-white text-stone-900 font-medium" />
+            </div>
+            <div>
+              <label for="expenseAmount" class="block text-sm font-extrabold text-stone-700 mb-1.5">Amount (₹) * (தொகை)</label>
+              <input id="expenseAmount" type="number" min="1" step="0.01" required placeholder="e.g. 2500"
+                class="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border-2 border-stone-300 bg-white text-stone-900 font-bold text-lg" />
+            </div>
+            <div>
+              <label for="expenseDate" class="block text-sm font-extrabold text-stone-700 mb-1.5">Date * (தேதி)</label>
+              <input id="expenseDate" type="date" required
+                class="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border-2 border-stone-300 bg-white text-stone-900 font-medium" />
+            </div>
+            <div>
+              <label for="expenseCategory" class="block text-sm font-extrabold text-stone-700 mb-1.5">Category * (பிரிவு)</label>
+              <select id="expenseCategory"
+                class="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border-2 border-stone-300 bg-white text-stone-900 font-medium"></select>
+            </div>
+            <div>
+              <label for="expensePayment" class="block text-sm font-extrabold text-stone-700 mb-1.5">Paid By (செலுத்திய முறை)</label>
+              <select id="expensePayment"
+                class="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border-2 border-stone-300 bg-white text-stone-900 font-medium">
+                <option>Cash</option>
+                <option>GPay</option>
+                <option>PhonePe</option>
+                <option>UPI / QR</option>
+                <option>Bank Transfer</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2 lg:col-span-3">
+              <label for="expenseNote" class="block text-sm font-extrabold text-stone-700 mb-1.5">Notes / Bill Reference (பில் எண் / குறிப்பு)</label>
+              <input id="expenseNote" placeholder="Optional bill number or remarks"
+                class="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border-2 border-stone-300 bg-white text-stone-900 font-medium" />
+            </div>
+          </div>
+
+          <div class="pt-1">
+            <button type="submit"
+              class="min-h-[50px] px-6 py-3 rounded-xl bg-gradient-to-r from-[#5E1914] to-[#8A2C17] hover:brightness-110 text-white font-extrabold text-base shadow-md transition">
+              ＋ Save Expense Entry
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- EXPENSE REGISTER -->
+      <div class="print-card bg-white rounded-2xl p-6 border border-amber-200/90 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
+          <div>
+            <h3 class="text-xl font-black text-[#5E1914]">📋 Expense Register · செலவு பதிவேடு</h3>
+            <p class="text-sm text-stone-600">Complete transparent log of all poojai expenditures</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 no-print">
+            <input id="expenseSearch" type="search" oninput="render()" placeholder="🔍 Search item or vendor..."
+              class="min-h-[44px] px-3.5 py-2 rounded-xl border border-stone-300 text-sm font-medium w-full sm:w-56" />
+            <select id="expenseCategoryFilter" onchange="render()"
+              class="min-h-[44px] px-3.5 py-2 rounded-xl border border-stone-300 text-sm font-medium w-full sm:w-48">
+              <option value="">All Categories</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-stone-200">
+          <table class="w-full text-left border-collapse min-w-[680px]">
+            <thead>
+              <tr class="bg-rose-50/80 border-b border-rose-200 text-xs font-extrabold uppercase tracking-wider text-stone-700">
+                <th class="py-3.5 px-4">Date</th>
+                <th class="py-3.5 px-4">Description</th>
+                <th class="py-3.5 px-4">Vendor / Shop</th>
+                <th class="py-3.5 px-4">Category</th>
+                <th class="py-3.5 px-4">Amount</th>
+                <th class="py-3.5 px-4 text-right no-print">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="expenseRows" class="divide-y divide-stone-100 text-sm sm:text-base"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. DETAILED REPORTS SECTION ==================== -->
+    <section id="reports" class="hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black text-[#5E1914]">📈 Detailed Financial Reports · விரிவான கணக்கு அறிக்கை</h2>
+          <p class="text-sm text-stone-600">Audit-ready breakdowns for committee review and public notice board</p>
+        </div>
+        <div class="flex flex-wrap gap-2.5 no-print">
+          <button type="button" onclick="downloadCSV('contributions')"
+            class="min-h-[46px] px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-sm transition">
+            📥 Contributions CSV
+          </button>
+          <button type="button" onclick="downloadCSV('expenses')"
+            class="min-h-[46px] px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-sm transition">
+            📥 Expenses CSV
+          </button>
+          <button type="button" onclick="window.print()"
+            class="min-h-[46px] px-4 py-2.5 rounded-xl bg-[#5E1914] hover:bg-[#7C2618] text-white font-bold text-sm shadow-sm transition">
+            🖨️ Print Full Report
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="print-card bg-white rounded-2xl p-6 border border-amber-200/90 shadow-sm">
+          <h3 class="text-lg font-extrabold text-[#5E1914] mb-3">🏆 All Contributors · Share of Total Collection</h3>
+          <div id="donorReport" class="divide-y divide-stone-100"></div>
+        </div>
+
+        <div class="print-card bg-white rounded-2xl p-6 border border-amber-200/90 shadow-sm">
+          <h3 class="text-lg font-extrabold text-[#5E1914] mb-3">🎯 Category-wise Sponsorship</h3>
+          <div id="sponsorReport" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="print-card bg-white rounded-2xl p-6 border border-amber-200/90 shadow-sm">
+          <h3 class="text-lg font-extrabold text-[#5E1914] mb-3">🧾 Expense Analysis by Category</h3>
+          <div id="expenseReport" class="space-y-3"></div>
+        </div>
+
+        <div class="print-card bg-white rounded-2xl p-6 border border-amber-200/90 shadow-sm space-y-5">
+          <div>
+            <h3 class="text-lg font-extrabold text-[#5E1914] mb-3">🏛️ General Fund vs Specific Ubayam</h3>
+            <div id="generalReport" class="space-y-2.5 text-base"></div>
+          </div>
+          <div class="pt-4 border-t border-stone-200">
+            <h3 class="text-lg font-extrabold text-[#5E1914] mb-3">📑 Final Audit Statement</h3>
+            <div id="financialSummary" class="space-y-2 text-base"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#3E100C] text-amber-100/90 py-6 px-4 text-center mt-10">
+    <p class="font-bold text-base">🙏 ஸ்ரீ விநாயகர் கோவில் பூஜை 2026 · Sri Vinayagar Kovil Poojai 2026 🙏</p>
+    <p class="text-xs sm:text-sm text-amber-200/75 mt-1">
+      Accounts maintained with transparency and devotion · Hosted on GitHub Pages with 4-Admin Security
+    </p>
+  </footer>
+
+  <!-- ==================== MODAL 1: CUSTOM NOTIFICATION / CONFIRM DIALOG ==================== -->
+  <div id="dialogModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border-2 border-amber-300 space-y-4">
+      <div class="flex items-center gap-3">
+        <span id="dialogIcon" class="text-3xl">ℹ️</span>
+        <h3 id="dialogTitle" class="text-xl font-black text-[#5E1914]">Notice</h3>
+      </div>
+      <p id="dialogMessage" class="text-base text-stone-700 leading-relaxed"></p>
+      <div id="dialogActions" class="flex justify-end gap-2.5 pt-2"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: OFFICIAL TEMPLE RECEIPT PREVIEW ==================== -->
+  <div id="receiptModal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto no-print">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border-2 border-[#D95D14] my-auto">
+      <div id="receiptModalContent"></div>
+      <div class="flex flex-wrap items-center justify-end gap-3 mt-6 pt-4 border-t border-stone-200">
+        <button type="button" onclick="printReceiptWindow()"
+          class="min-h-[46px] px-5 py-2.5 rounded-xl bg-[#5E1914] hover:bg-[#7C2618] text-white font-extrabold text-sm shadow transition">
+          🖨️ Print / Save PDF Receipt
+        </button>
+        <button type="button" onclick="closeModal('receiptModal')"
+          class="min-h-[46px] px-5 py-2.5 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-800 font-bold text-sm transition">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: 4-ADMIN LOGIN MODAL ==================== -->
+  <div id="authModal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto no-print">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl border-2 border-amber-400 space-y-5">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h3 class="text-xl font-black text-[#5E1914]">🔐 Committee Admin Login</h3>
+          <p class="text-sm text-stone-600 mt-0.5">Restricted to the 4 authorized temple committee members</p>
+        </div>
+        <button type="button" onclick="closeModal('authModal')" class="w-9 h-9 rounded-lg bg-stone-100 hover:bg-stone-200 font-bold text-stone-700">✕</button>
+      </div>
+
+      <!-- Logged-in State View -->
+      <div id="loggedInAdminPanel" class="hidden space-y-4">
+        <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-950">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">Signed In Account</p>
+          <p id="loggedInEmail" class="text-base font-black mt-1 break-all"></p>
+          <p id="loggedInRoleDesc" class="text-sm mt-1"></p>
+        </div>
+        <div class="flex flex-wrap gap-2.5 justify-end">
+          <button type="button" onclick="adminSignOut()"
+            class="min-h-[46px] px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-sm">
+            🚪 Sign Out
+          </button>
+          <button type="button" onclick="closeModal('authModal')"
+            class="min-h-[46px] px-5 py-2.5 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-800 font-bold text-sm">
+            Close
+          </button>
+        </div>
+      </div>
+
+      <!-- Sign-In Form View -->
+      <div id="signInFormPanel" class="space-y-4">
+        <div id="authNoCloudWarning" class="p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-sm text-amber-950">
+          <p class="font-bold">⚠️ Cloud Not Connected Yet</p>
+          <p class="mt-1">Connect your free Firebase project first in <strong>Cloud & 4-Admin Setup</strong> to enable real-time multi-admin sync across devices.</p>
+          <button type="button" onclick="closeModal('authModal'); openSetupModal();"
+            class="mt-2.5 px-3.5 py-2 rounded-lg bg-amber-600 text-white font-bold text-xs">
+            Open Cloud Setup Wizard →
+          </button>
+        </div>
+
+        <div id="firebaseAuthControls" class="hidden space-y-4">
+          <button type="button" onclick="signInWithGoogleAdmin()"
+            class="w-full min-h-[48px] px-4 py-2.5 rounded-xl bg-white hover:bg-stone-50 text-stone-900 font-extrabold text-sm border-2 border-stone-300 shadow-xs flex items-center justify-center gap-2.5 transition">
+            <span>🔵</span>
+            <span>Sign in with Google (Whitelisted Admin)</span>
+          </button>
+
+          <div class="relative flex py-1 items-center">
+            <div class="grow border-t border-stone-200"></div>
+            <span class="shrink mx-3 text-xs font-bold uppercase text-stone-400">Or Email & Password</span>
+            <div class="grow border-t border-stone-200"></div>
+          </div>
+
+          <form id="emailLoginForm" onsubmit="signInWithEmailAdmin(event)" class="space-y-3">
+            <div>
+              <label for="adminEmailInput" class="block text-sm font-bold text-stone-700 mb-1">Admin Email</label>
+              <input id="adminEmailInput" type="email" required placeholder="member1@gmail.com"
+                class="w-full min-h-[46px] px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+            </div>
+            <div>
+              <label for="adminPassInput" class="block text-sm font-bold text-stone-700 mb-1">Password</label>
+              <input id="adminPassInput" type="password" required placeholder="••••••••"
+                class="w-full min-h-[46px] px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+            </div>
+            <button type="submit"
+              class="w-full min-h-[48px] px-4 py-2.5 rounded-xl bg-[#5E1914] hover:bg-[#7C2618] text-white font-extrabold text-sm shadow transition">
+              Sign In as Committee Admin
+            </button>
+          </form>
+        </div>
+
+        <div class="pt-2 border-t border-stone-200">
+          <p class="text-xs font-bold text-stone-500 uppercase tracking-wider mb-1.5">Authorized 4 Admin Emails:</p>
+          <ul id="whitelistedEmailsDisplay" class="text-xs text-stone-700 space-y-1 font-medium"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: GITHUB PAGES & 4-ADMIN FIREBASE SETUP WIZARD ==================== -->
+  <div id="setupModal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto no-print">
+    <div class="bg-white rounded-2xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl border-2 border-[#D95D14] my-auto space-y-5 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold uppercase">Free Hosting & Security Guide</span>
+          <h3 class="text-xl sm:text-2xl font-black text-[#5E1914] mt-1">☁️ GitHub Pages + 4-Admin Firebase Setup</h3>
+          <p class="text-sm text-stone-600">Configure shared real-time storage where everyone can view, and strictly 4 members can edit.</p>
+        </div>
+        <button type="button" onclick="closeModal('setupModal')" class="w-10 h-10 rounded-xl bg-stone-100 hover:bg-stone-200 font-bold text-stone-700 shrink-0">✕</button>
+      </div>
+
+      <!-- Step-by-Step Quick Guide -->
+      <div class="rounded-xl bg-amber-50/90 border border-amber-200 p-4 text-sm text-stone-800 space-y-2">
+        <p class="font-extrabold text-[#5E1914]">🚀 How to Launch Free on GitHub Pages in 3 Minutes:</p>
+        <ol class="list-decimal list-inside space-y-1 text-xs sm:text-sm">
+          <li>Create a free project at <strong>console.firebase.google.com</strong> → Enable <strong>Firestore Database</strong> & <strong>Authentication</strong> (Google and/or Email/Password).</li>
+          <li>Paste your Firebase Web Config JSON and the <strong>4 Admin Emails</strong> below and click <strong>Save & Connect</strong>.</li>
+          <li>Click <strong>"Download Configured index.html"</strong> (with your keys embedded!) and upload it to a public GitHub repository → Enable <strong>Settings → Pages</strong>.</li>
+        </ol>
+      </div>
+
+      <form id="cloudSetupForm" onsubmit="saveCloudConfiguration(event)" class="space-y-4">
+        <div>
+          <label for="firebaseConfigInput" class="block text-sm font-extrabold text-stone-800 mb-1">
+            1. Paste Firebase Config Object (JSON or JS snippet from Firebase Project Settings)
+          </label>
+          <textarea id="firebaseConfigInput" rows="5" placeholder='{"apiKey": "AIzaSy...", "authDomain": "your-app.firebaseapp.com", "projectId": "your-app", "storageBucket": "...", "messagingSenderId": "...", "appId": "..."}'
+            class="w-full p-3 rounded-xl border-2 border-stone-300 font-mono text-xs bg-stone-50"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-sm font-extrabold text-stone-800 mb-1.5">
+            2. Authorized 4 Committee Admin Emails (Strictly Only These 4 Can Edit/Delete)
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <input id="adminEmail1" type="email" placeholder="Admin 1 Email (e.g. president@gmail.com)" class="min-h-[44px] px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+            <input id="adminEmail2" type="email" placeholder="Admin 2 Email (e.g. secretary@gmail.com)" class="min-h-[44px] px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+            <input id="adminEmail3" type="email" placeholder="Admin 3 Email (e.g. treasurer@gmail.com)" class="min-h-[44px] px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+            <input id="adminEmail4" type="email" placeholder="Admin 4 Email (e.g. auditor@gmail.com)" class="min-h-[44px] px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+          </div>
+        </div>
+
+        <!-- Copy-pasteable Firestore Security Rules -->
+        <div class="rounded-xl bg-stone-900 text-stone-100 p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">3. Copy-Paste into Firebase → Firestore → Rules (Server-Side Protection)</span>
+            <button type="button" onclick="copyFirestoreRules()"
+              class="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 font-extrabold text-xs">
+              📋 Copy Rules
+            </button>
+          </div>
+          <pre id="firestoreRulesCode" class="text-[11px] font-mono overflow-x-auto text-emerald-300 leading-relaxed"></pre>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-stone-200">
+          <div class="flex flex-wrap gap-2">
+            <button type="submit"
+              class="min-h-[46px] px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-sm shadow">
+              💾 Save & Connect Cloud
+            </button>
+            <button type="button" onclick="downloadConfiguredHTML()"
+              class="min-h-[46px] px-4 py-2.5 rounded-xl bg-[#D95D14] hover:brightness-105 text-white font-extrabold text-sm shadow">
+              ⬇️ Download Ready index.html for GitHub
+            </button>
+          </div>
+          <button type="button" onclick="clearCloudConfig()"
+            class="min-h-[44px] px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-rose-100 text-stone-700 hover:text-rose-800 font-bold text-xs">
+            Disconnect Cloud
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- APPLICATION SCRIPT (FIREBASE MODULAR SDK + FULL DASHBOARD LOGIC) -->
+  <script type="module">
+    import { initializeApp, deleteApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      signInWithPopup,
+      GoogleAuthProvider,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      collection,
+      onSnapshot,
+      setDoc,
+      deleteDoc
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /* ============================================================================
+       EMBEDDED DEFAULT CONFIGURATION (UPDATED AUTOMATICALLY WHEN EXPORTING FOR GITHUB)
+       ============================================================================ */
+    const EMBEDDED_CLOUD_SETTINGS = /*EMBEDDED_CONFIG_START*/{
+      firebaseConfig: null,
+      adminEmails: [
+        "admin1@example.com",
+        "admin2@example.com",
+        "admin3@example.com",
+        "admin4@example.com"
+      ]
+    }/*EMBEDDED_CONFIG_END*/;
+
+    const PURPOSES = [
+      'General Fund',
+      'Food / Annadhanam',
+      'Pooja Materials',
+      'Flowers & Garland',
+      'Fruits & Coconut',
+      'Decoration',
+      'Sound System',
+      'Transportation',
+      'Other'
+    ];
+
+    const EXPENSES = [
+      'Food / Annadhanam',
+      'Pooja Materials',
+      'Flowers & Garland',
+      'Fruits & Coconut',
+      'Decoration',
+      'Sound System',
+      'Transportation',
+      'Electricity',
+      'Other'
+    ];
+
+    const CHART_COLORS = [
+      '#D95D14', '#0F766E', '#B91C1C', '#2563EB',
+      '#D97706', '#7C3AED', '#059669', '#DB2777', '#475569'
+    ];
+
+    // Application State
+    let contributions = [];
+    let expenses = [];
+    let receiptSeq = 1;
+    let currentReceiptObj = null;
+
+    // Cloud & Auth State
+    let cloudSettings = loadCloudSettings();
+    let firebaseApp = null;
+    let auth = null;
+    let db = null;
+    let currentUser = null;
+    let isCloudConnected = false;
+    let unsubContribs = null;
+    let unsubExpenses = null;
+    let unsubMeta = null;
+
+    const $ = (id) => document.getElementById(id);
+    const fmt = (n) => '₹' + Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+
+    /* ============================================================================
+       ACCESS CONTROL HELPERS (4-ADMIN WHITELIST)
+       ============================================================================ */
+    function getNormalizedWhitelist() {
+      return (cloudSettings.adminEmails || [])
+        .map(e => String(e || '').trim().toLowerCase())
+        .filter(Boolean)
+        .slice(0, 4);
+    }
+
+    function canCurrentUserEdit() {
+      // If Firebase is NOT configured yet, allow Local Preview editing so user can test immediately
+      if (!isCloudConnected) return true;
+      // When Firebase IS connected, strictly require signed-in user in the 4-admin whitelist
+      if (!currentUser || !currentUser.email) return false;
+      const email = currentUser.email.trim().toLowerCase();
+      return getNormalizedWhitelist().includes(email);
+    }
+
+    function updateAccessUI() {
+      const editable = canCurrentUserEdit();
+      const whitelist = getNormalizedWhitelist();
+
+      // Update Top Status Badges
+      const connBadge = $('connectionBadge');
+      const connDot = $('connectionDot');
+      const connText = $('connectionText');
+      const roleBadge = $('roleBadge');
+      const adminAuthLabel = $('adminAuthLabel');
+
+      if (isCloudConnected) {
+        connDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
+        connText.textContent = 'Live Cloud Synced';
+        connBadge.className = 'inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-emerald-950/90 text-emerald-200 border border-emerald-500/40';
+      } else {
+        connDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse';
+        connText.textContent = 'Local Preview Mode';
+        connBadge.className = 'inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-amber-900/70 text-amber-100 border border-amber-500/40';
+      }
+
+      if (!isCloudConnected) {
+        roleBadge.innerHTML = '🛠️ Preview Mode (Connect Cloud for 4-Admin Lock)';
+        roleBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-amber-100 text-amber-950 border border-amber-300';
+        adminAuthLabel.textContent = 'Admin Login (Setup Cloud)';
+      } else if (editable) {
+        roleBadge.innerHTML = `✍️ Committee Admin (${esc(currentUser.email)})`;
+        roleBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-emerald-600 text-white border border-emerald-300';
+        adminAuthLabel.textContent = 'Admin Account';
+      } else if (currentUser) {
+        roleBadge.innerHTML = `🚫 Non-Admin (${esc(currentUser.email)} · Read-Only)`;
+        roleBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-rose-900 text-rose-100 border border-rose-400';
+        adminAuthLabel.textContent = 'Switch Account';
+      } else {
+        roleBadge.innerHTML = '👁️ Public View (Read-Only / பார்வையாளர்)';
+        roleBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-emerald-950/80 text-emerald-200 border border-emerald-500/40';
+        adminAuthLabel.textContent = 'Admin Login (Committee)';
+      }
+
+      // Show/Hide Admin Forms & Import Button
+      $('contributionAdminCard').classList.toggle('hidden', !editable);
+      $('expenseAdminCard').classList.toggle('hidden', !editable);
+      $('btnImportTrigger').classList.toggle('hidden', !editable);
+
+      // Update Notice Banner
+      const banner = $('accessNoticeBanner');
+      const noticeTitle = $('accessNoticeTitle');
+      const noticeDesc = $('accessNoticeDesc');
+      const bannerBtn = $('bannerLoginBtn');
+
+      if (!isCloudConnected) {
+        banner.className = 'rounded-2xl bg-amber-50 border-2 border-amber-300 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm';
+        noticeTitle.textContent = 'Local Preview Mode · Setup Cloud to Lock Editing to 4 Admins';
+        noticeDesc.textContent = 'Currently running in browser preview mode. Click "Cloud & 4-Admin Setup" to connect free Firebase storage so all members can view live while only 4 committee admins can edit.';
+        bannerBtn.textContent = '☁️ Setup 4-Admin Cloud';
+        bannerBtn.onclick = openSetupModal;
+        bannerBtn.classList.remove('hidden');
+      } else if (editable) {
+        banner.className = 'rounded-2xl bg-emerald-50 border-2 border-emerald-300 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm';
+        noticeTitle.textContent = `Committee Admin Access Active · Welcome, ${currentUser.email}`;
+        noticeDesc.textContent = 'You are authorized to record contributions, add expenses, issue official receipts, and manage temple accounts.';
+        bannerBtn.textContent = '🚪 Sign Out';
+        bannerBtn.onclick = adminSignOut;
+        bannerBtn.classList.remove('hidden');
+      } else {
+        banner.className = 'rounded-2xl bg-amber-50 border-2 border-amber-300/80 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm';
+        noticeTitle.textContent = currentUser
+          ? `Read-Only View (${currentUser.email} is not in the 4-Admin list)`
+          : 'Public Transparency Mode · அனைவரும் பார்க்கலாம் (Read-Only)';
+        noticeDesc.textContent = 'Devotees and members can freely view live accounts, filter registers, and print official receipts. Only the 4 whitelisted committee admins can modify records.';
+        bannerBtn.textContent = '🔐 Committee Admin Login';
+        bannerBtn.onclick = openAuthModal;
+        bannerBtn.classList.remove('hidden');
+      }
+
+      // Update Auth Modal internal view
+      if (currentUser) {
+        $('loggedInAdminPanel').classList.remove('hidden');
+        $('signInFormPanel').classList.add('hidden');
+        $('loggedInEmail').textContent = currentUser.email;
+        $('loggedInRoleDesc').textContent = editable
+          ? '✅ Verified as one of the 4 authorized committee administrators.'
+          : '⚠️ This email is NOT on the 4-admin whitelist. You have read-only access.';
+      } else {
+        $('loggedInAdminPanel').classList.add('hidden');
+        $('signInFormPanel').classList.remove('hidden');
+        $('authNoCloudWarning').classList.toggle('hidden', isCloudConnected);
+        $('firebaseAuthControls').classList.toggle('hidden', !isCloudConnected);
+      }
+
+      // Populate whitelist display in Auth Modal
+      $('whitelistedEmailsDisplay').innerHTML = whitelist.length
+        ? whitelist.map((em, idx) => `<li>${idx + 1}. <span class="font-mono">${esc(em)}</span></li>`).join('')
+        : '<li class="text-stone-400 italic">No admin emails configured yet.</li>';
+    }
+
+    /* ============================================================================
+       CUSTOM DIALOG SYSTEM (NO NATIVE ALERT / CONFIRM)
+       ============================================================================ */
+    function showDialog({ icon = 'ℹ️', title = 'Notice', message = '', confirmText = null, onConfirm = null }) {
+      $('dialogIcon').textContent = icon;
+      $('dialogTitle').textContent = title;
+      $('dialogMessage').textContent = message;
+      const actions = $('dialogActions');
+      actions.innerHTML = '';
+
+      if (confirmText && typeof onConfirm === 'function') {
+        const cancelBtn = document.createElement('button');
+        cancelBtn.type = 'button';
+        cancelBtn.className = 'min-h-[44px] px-4 py-2 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-800 font-bold text-sm';
+        cancelBtn.textContent = 'Cancel';
+        cancelBtn.onclick = () => closeModal('dialogModal');
+
+        const okBtn = document.createElement('button');
+        okBtn.type = 'button';
+        okBtn.className = 'min-h-[44px] px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-sm';
+        okBtn.textContent = confirmText;
+        okBtn.onclick = () => {
+          closeModal('dialogModal');
+          onConfirm();
+        };
+        actions.append(cancelBtn, okBtn);
+      } else {
+        const closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.className = 'min-h-[44px] px-5 py-2 rounded-xl bg-[#5E1914] hover:bg-[#7C2618] text-white font-extrabold text-sm';
+        closeBtn.textContent = 'OK';
+        closeBtn.onclick = () => closeModal('dialogModal');
+        actions.appendChild(closeBtn);
+      }
+      $('dialogModal').classList.remove('hidden');
+    }
+
+    window.closeModal = (id) => $(id).classList.add('hidden');
+    window.openAuthModal = () => {
+      updateAccessUI();
+      $('authModal').classList.remove('hidden');
+    };
+    window.openSetupModal = () => {
+      $('firebaseConfigInput').value = cloudSettings.firebaseConfig
+        ? JSON.stringify(cloudSettings.firebaseConfig, null, 2)
+        : '';
+      const emails = cloudSettings.adminEmails || [];
+      $('adminEmail1').value = emails[0] || '';
+      $('adminEmail2').value = emails[1] || '';
+      $('adminEmail3').value = emails[2] || '';
+      $('adminEmail4').value = emails[3] || '';
+      updateFirestoreRulesPreview();
+      $('setupModal').classList.remove('hidden');
+    };
+
+    /* ============================================================================
+       FIREBASE CLOUD CONNECTION & REAL-TIME SYNC
+       ============================================================================ */
+    function loadCloudSettings() {
+      try {
+        const saved = localStorage.getItem('svk_cloud_settings_2026');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && parsed.firebaseConfig) return parsed;
+        }
+      } catch (e) {}
+      return EMBEDDED_CLOUD_SETTINGS;
+    }
+
+    function updateFirestoreRulesPreview() {
+      const list = [
+        $('adminEmail1')?.value,
+        $('adminEmail2')?.value,
+        $('adminEmail3')?.value,
+        $('adminEmail4')?.value
+      ].map(e => String(e || '').trim().toLowerCase()).filter(Boolean);
+
+      const formattedEmails = list.length
+        ? list.map(e => `'${e}'`).join(', ')
+        : "'admin1@example.com', 'admin2@example.com', 'admin3@example.com', 'admin4@example.com'";
+
+      $('firestoreRulesCode').textContent = `rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isTempleAdmin() {
+      return request.auth != null &&
+        request.auth.token.email in [${formattedEmails}];
+    }
+    match /svk_poojai_2026/{document=**} {
+      allow read: if true;            // Everyone can view transparently
+      allow write: if isTempleAdmin(); // Strictly only the 4 admins can edit
+    }
+  }
+}`;
+    }
+
+    ['adminEmail1', 'adminEmail2', 'adminEmail3', 'adminEmail4'].forEach(id => {
+      $(id)?.addEventListener('input', updateFirestoreRulesPreview);
+    });
+
+    window.copyFirestoreRules = () => {
+      const text = $('firestoreRulesCode').textContent;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showDialog({ icon: '📋', title: 'Rules Copied', message: 'Firestore Security Rules copied to clipboard. Paste them into your Firebase Console → Firestore → Rules tab.' });
+    };
+
+    function parseFirebaseConfigInput(raw) {
+      let text = raw.trim();
+      if (!text) return null;
+      // Support pasting full JS snippet like: const firebaseConfig = { ... };
+      const firstBrace = text.indexOf('{');
+      const lastBrace = text.lastIndexOf('}');
+      if (firstBrace !== -1 && lastBrace !== -1) {
+        text = text.slice(firstBrace, lastBrace + 1);
+      }
+      // Convert unquoted JS object keys to valid JSON keys
+      const jsonReady = text
+        .replace(/(['"])?([a-zA-Z0-9_]+)(['"])?\s*:/g, '"$2":')
+        .replace(/'/g, '"')
+        .replace(/,\s*}/g, '}');
+      return JSON.parse(jsonReady);
+    }
+
+    window.saveCloudConfiguration = async (e) => {
+      e.preventDefault();
+      try {
+        const rawConfig = $('firebaseConfigInput').value;
+        const parsedConfig = parseFirebaseConfigInput(rawConfig);
+        if (!parsedConfig || !parsedConfig.apiKey || !parsedConfig.projectId) {
+          showDialog({ icon: '⚠️', title: 'Invalid Firebase Config', message: 'Please paste a valid Firebase Web App configuration containing apiKey and projectId.' });
+          return;
+        }
+        const adminEmails = [
+          $('adminEmail1').value.trim().toLowerCase(),
+          $('adminEmail2').value.trim().toLowerCase(),
+          $('adminEmail3').value.trim().toLowerCase(),
+          $('adminEmail4').value.trim().toLowerCase()
+        ].filter(Boolean);
+
+        if (adminEmails.length === 0) {
+          showDialog({ icon: '⚠️', title: 'Admin Email Required', message: 'Please enter at least 1 (up to 4) authorized committee admin email addresses.' });
+          return;
+        }
+
+        cloudSettings = { firebaseConfig: parsedConfig, adminEmails };
+        localStorage.setItem('svk_cloud_settings_2026', JSON.stringify(cloudSettings));
+        closeModal('setupModal');
+        await initFirebaseBackend();
+        showDialog({
+          icon: '☁️',
+          title: 'Cloud Connected!',
+          message: 'Your temple portal is now connected to Firebase real-time storage. Only the whitelisted admin emails can edit data.'
+        });
+      } catch (err) {
+        showDialog({ icon: '❌', title: 'Configuration Error', message: 'Could not parse Firebase config: ' + err.message });
+      }
+    };
+
+    window.clearCloudConfig = async () => {
+      localStorage.removeItem('svk_cloud_settings_2026');
+      cloudSettings = { firebaseConfig: null, adminEmails: [] };
+      if (unsubContribs) unsubContribs();
+      if (unsubExpenses) unsubExpenses();
+      if (unsubMeta) unsubMeta();
+      isCloudConnected = false;
+      currentUser = null;
+      loadLocalData();
+      updateAccessUI();
+      render();
+      closeModal('setupModal');
+      showDialog({ icon: 'ℹ️', title: 'Disconnected', message: 'Switched back to Local Preview Mode.' });
+    };
+
+    window.downloadConfiguredHTML = () => {
+      try {
+        const rawConfig = $('firebaseConfigInput').value;
+        const parsedConfig = parseFirebaseConfigInput(rawConfig) || cloudSettings.firebaseConfig;
+        const adminEmails = [
+          $('adminEmail1').value.trim().toLowerCase(),
+          $('adminEmail2').value.trim().toLowerCase(),
+          $('adminEmail3').value.trim().toLowerCase(),
+          $('adminEmail4').value.trim().toLowerCase()
+        ].filter(Boolean);
+
+        const exportPayload = {
+          firebaseConfig: parsedConfig,
+          adminEmails: adminEmails.length ? adminEmails : cloudSettings.adminEmails
+        };
+
+        const currentDocHTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const updatedHTML = currentDocHTML.replace(
+          /\/\*EMBEDDED_CONFIG_START\*\/[\s\S]*?\/\*EMBEDDED_CONFIG_END\*\//,
+          `/*EMBEDDED_CONFIG_START*/${JSON.stringify(exportPayload, null, 2)}/*EMBEDDED_CONFIG_END*/`
+        );
+
+        const blob = new Blob([updatedHTML], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        a.click();
+        URL.revokeObjectURL(url);
+      } catch (err) {
+        showDialog({ icon: '⚠️', title: 'Export Notice', message: 'Please verify your Firebase Config JSON before downloading index.html.' });
+      }
+    };
+
+    async function initFirebaseBackend() {
+      if (!cloudSettings || !cloudSettings.firebaseConfig || !cloudSettings.firebaseConfig.apiKey) {
+        isCloudConnected = false;
+        loadLocalData();
+        updateAccessUI();
+        render();
+        return;
+      }
+
+      try {
+        if (unsubContribs) unsubContribs();
+        if (unsubExpenses) unsubExpenses();
+        if (unsubMeta) unsubMeta();
+
+        for (const existing of getApps()) {
+          await deleteApp(existing);
+        }
+
+        firebaseApp = initializeApp(cloudSettings.firebaseConfig);
+        auth = getAuth(firebaseApp);
+        db = getFirestore(firebaseApp);
+        isCloudConnected = true;
+
+        onAuthStateChanged(auth, (user) => {
+          currentUser = user;
+          updateAccessUI();
+          render();
+        });
+
+        // Real-time public listeners (no login required to read)
+        const contribCol = collection(db, 'svk_poojai_2026', 'main', 'contributions');
+        const expenseCol = collection(db, 'svk_poojai_2026', 'main', 'expenses');
+        const metaDoc = doc(db, 'svk_poojai_2026', 'main');
+
+        unsubContribs = onSnapshot(contribCol, (snap) => {
+          contributions = snap.docs.map(d => d.data());
+          render();
+        }, (err) => {
+          console.error('Contributions sync error:', err);
+        });
+
+        unsubExpenses = onSnapshot(expenseCol, (snap) => {
+          expenses = snap.docs.map(d => d.data());
+          render();
+        }, (err) => {
+          console.error('Expenses sync error:', err);
+        });
+
+        unsubMeta = onSnapshot(metaDoc, (snap) => {
+          if (snap.exists() && snap.data().receiptSeq) {
+            receiptSeq = Number(snap.data().receiptSeq) || 1;
+          }
+        }, (err) => {
+          console.error('Meta sync error:', err);
+        });
+
+        updateAccessUI();
+      } catch (err) {
+        console.error('Firebase init failed:', err);
+        isCloudConnected = false;
+        loadLocalData();
+        updateAccessUI();
+        render();
+      }
+    }
+
+    window.signInWithGoogleAdmin = async () => {
+      if (!auth) return;
+      try {
+        const provider = new GoogleAuthProvider();
+        const res = await signInWithPopup(auth, provider);
+        const email = (res.user?.email || '').toLowerCase();
+        if (!getNormalizedWhitelist().includes(email)) {
+          showDialog({
+            icon: '🚫',
+            title: 'Not an Authorized Committee Admin',
+            message: `Signed in as ${email}, which is not in the 4-admin whitelist. You can still view all reports in read-only mode.`
+          });
+        } else {
+          closeModal('authModal');
+          showDialog({
+            icon: '✅',
+            title: 'Committee Admin Verified',
+            message: `Welcome ${email}! You now have full edit access to manage temple accounts.`
+          });
+        }
+      } catch (err) {
+        showDialog({ icon: '⚠️', title: 'Sign-In Failed', message: err.message });
+      }
+    };
+
+    window.signInWithEmailAdmin = async (e) => {
+      e.preventDefault();
+      if (!auth) return;
+      const email = $('adminEmailInput').value.trim();
+      const pass = $('adminPassInput').value;
+      try {
+        const res = await signInWithEmailAndPassword(auth, email, pass);
+        const signedEmail = (res.user?.email || '').toLowerCase();
+        closeModal('authModal');
+        if (!getNormalizedWhitelist().includes(signedEmail)) {
+          showDialog({
+            icon: '🚫',
+            title: 'Read-Only Account',
+            message: `${signedEmail} is not listed among the 4 committee admins. Editing remains locked.`
+          });
+        } else {
+          showDialog({
+            icon: '✅',
+            title: 'Committee Admin Verified',
+            message: `Welcome ${signedEmail}! Edit controls are now unlocked.`
+          });
+        }
+      } catch (err) {
+        showDialog({ icon: '⚠️', title: 'Login Error', message: err.message });
+      }
+    };
+
+    window.adminSignOut = async () => {
+      if (auth) await signOut(auth);
+      currentUser = null;
+      updateAccessUI();
+      render();
+      closeModal('authModal');
+    };
+
+    /* ============================================================================
+       DATA PERSISTENCE (FIRESTORE WHEN CONNECTED, LOCALSTORAGE FALLBACK)
+       ============================================================================ */
+    function loadLocalData() {
+      try {
+        contributions = JSON.parse(localStorage.getItem('svk_contributions') || '[]');
+        expenses = JSON.parse(localStorage.getItem('svk_expenses') || '[]');
+        receiptSeq = Number(localStorage.getItem('svk_receipt_seq') || 1);
+      } catch {
+        contributions = [];
+        expenses = [];
+        receiptSeq = 1;
+      }
+    }
+
+    function saveLocalData() {
+      localStorage.setItem('svk_contributions', JSON.stringify(contributions));
+      localStorage.setItem('svk_expenses', JSON.stringify(expenses));
+      localStorage.setItem('svk_receipt_seq', String(receiptSeq));
+    }
+
+    async function saveContributionRecord(record) {
+      if (!canCurrentUserEdit()) {
+        showDialog({ icon: '🔒', title: 'Access Denied', message: 'Only the 4 authorized committee admins can add contributions.' });
+        return false;
+      }
+      if (isCloudConnected && db) {
+        await setDoc(doc(db, 'svk_poojai_2026', 'main', 'contributions', String(record.id)), {
+          ...record,
+          updatedBy: currentUser.email,
+          updatedAt: new Date().toISOString()
+        });
+        await setDoc(doc(db, 'svk_poojai_2026', 'main'), { receiptSeq }, { merge: true });
+      } else {
+        contributions.push(record);
+        saveLocalData();
+        render();
+      }
+      return true;
+    }
+
+    async function removeContributionRecord(id) {
+      if (!canCurrentUserEdit()) return;
+      if (isCloudConnected && db) {
+        await deleteDoc(doc(db, 'svk_poojai_2026', 'main', 'contributions', String(id)));
+      } else {
+        contributions = contributions.filter(x => x.id !== id);
+        saveLocalData();
+        render();
+      }
+    }
+
+    async function saveExpenseRecord(record) {
+      if (!canCurrentUserEdit()) {
+        showDialog({ icon: '🔒', title: 'Access Denied', message: 'Only the 4 authorized committee admins can add expenses.' });
+        return false;
+      }
+      if (isCloudConnected && db) {
+        await setDoc(doc(db, 'svk_poojai_2026', 'main', 'expenses', String(record.id)), {
+          ...record,
+          updatedBy: currentUser.email,
+          updatedAt: new Date().toISOString()
+        });
+      } else {
+        expenses.push(record);
+        saveLocalData();
+        render();
+      }
+      return true;
+    }
+
+    async function removeExpenseRecord(id) {
+      if (!canCurrentUserEdit()) return;
+      if (isCloudConnected && db) {
+        await deleteDoc(doc(db, 'svk_poojai_2026', 'main', 'expenses', String(id)));
+      } else {
+        expenses = expenses.filter(x => x.id !== id);
+        saveLocalData();
+        render();
+      }
+    }
+
+    /* ============================================================================
+       ACCESSIBILITY & NAVIGATION CONTROLS
+       ============================================================================ */
+    window.toggleElderMode = () => {
+      const isElder = document.documentElement.classList.toggle('elder-mode');
+      $('elderToggleLabel').textContent = isElder ? 'Normal Text' : 'Large Text';
+      localStorage.setItem('svk_elder_mode', isElder ? '1' : '0');
+    };
+
+    if (localStorage.getItem('svk_elder_mode') === '1') {
+      document.documentElement.classList.add('elder-mode');
+      $('elderToggleLabel').textContent = 'Normal Text';
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.className = 'tab-btn min-h-[48px] px-4 sm:px-5 py-2.5 rounded-xl font-extrabold text-sm sm:text-base whitespace-nowrap transition flex items-center gap-2 bg-amber-50/80 text-stone-700 hover:bg-amber-100 border border-amber-200/70';
+        });
+        btn.className = 'tab-btn active min-h-[48px] px-4 sm:px-5 py-2.5 rounded-xl font-extrabold text-sm sm:text-base whitespace-nowrap transition flex items-center gap-2 bg-[#5E1914] text-white shadow-sm';
+        ['dashboard', 'contributions', 'expenses', 'reports'].forEach(secId => {
+          $(secId).classList.toggle('hidden', secId !== btn.dataset.tab);
+        });
+      });
+    });
+
+    /* ============================================================================
+       FORM & ALLOCATION MANAGEMENT
+       ============================================================================ */
+    function today() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function optionsHTML(arr) {
+      return arr.map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join('');
+    }
+
+    $('expenseCategory').innerHTML = optionsHTML(EXPENSES);
+    $('contribPurposeFilter').innerHTML = '<option value="">All Purposes</option>' + optionsHTML(PURPOSES);
+    $('expenseCategoryFilter').innerHTML = '<option value="">All Categories</option>' + optionsHTML(EXPENSES);
+
+    window.addAllocation = (purpose = 'General Fund', amount = '') => {
+      const row = document.createElement('div');
+      row.className = 'allocrow grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end bg-white p-3 rounded-xl border border-stone-200';
+      row.innerHTML = `
+        <div class="sm:col-span-7">
+          <label class="block text-xs font-extrabold uppercase text-stone-600 mb-1">Purpose / உபயம்</label>
+          <select class="allocPurpose w-full min-h-[44px] px-3 py-2 rounded-lg border border-stone-300 text-sm font-semibold">${optionsHTML(PURPOSES)}</select>
+        </div>
+        <div class="sm:col-span-4">
+          <label class="block text-xs font-extrabold uppercase text-stone-600 mb-1">Amount (₹)</label>
+          <input class="allocAmount w-full min-h-[44px] px-3 py-2 rounded-lg border border-stone-300 text-sm font-bold" type="number" min="0.01" step="0.01" placeholder="0" value="${esc(amount)}" />
+        </div>
+        <div class="sm:col-span-1 flex justify-end">
+          <button type="button" aria-label="Remove row" class="w-full sm:w-11 min-h-[44px] rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 font-black text-lg transition">×</button>
+        </div>
+      `;
+      row.querySelector('select').value = purpose;
+      row.querySelectorAll('input, select').forEach(el => el.addEventListener('input', updateAllocationTotal));
+      row.querySelector('button').onclick = () => {
+        if (document.querySelectorAll('.allocrow').length > 1) {
+          row.remove();
+          updateAllocationTotal();
+        }
+      };
+      $('allocations').appendChild(row);
+      updateAllocationTotal();
+    };
+
+    window.autoFillSingleAllocation = () => {
+      const total = Number($('donationAmount').value || 0);
+      const firstInput = document.querySelector('.allocAmount');
+      if (firstInput && total > 0) {
+        firstInput.value = total;
+        updateAllocationTotal();
+      }
+    };
+
+    window.resetContributionForm = () => {
+      $('contributionForm').reset();
+      $('donationDate').value = today();
+      $('allocations').innerHTML = '';
+      addAllocation();
+    };
+
+    function getAllocations() {
+      return [...document.querySelectorAll('.allocrow')]
+        .map(r => ({
+          purpose: r.querySelector('.allocPurpose').value,
+          amount: Number(r.querySelector('.allocAmount').value || 0)
+        }))
+        .filter(a => a.amount > 0);
+    }
+
+    function updateAllocationTotal() {
+      const total = getAllocations().reduce((s, a) => s + a.amount, 0);
+      const amt = Number($('donationAmount').value || 0);
+      const el = $('allocationTotal');
+      el.textContent = `Allocated: ${fmt(total)} / ${fmt(amt)}`;
+      if (amt > 0 && Math.abs(total - amt) < 0.005) {
+        el.className = 'text-sm sm:text-base font-extrabold px-3 py-1 rounded-lg bg-emerald-100 text-emerald-900 border border-emerald-300';
+      } else {
+        el.className = 'text-sm sm:text-base font-extrabold px-3 py-1 rounded-lg bg-rose-100 text-rose-900 border border-rose-300';
+      }
+    }
+
+    $('donationAmount').addEventListener('input', () => {
+      // Auto-sync first row if there is only 1 allocation row and user hasn't split yet
+      const rows = document.querySelectorAll('.allocrow');
+      if (rows.length === 1) {
+        rows[0].querySelector('.allocAmount').value = $('donationAmount').value;
+      }
+      updateAllocationTotal();
+    });
+
+    $('contributionForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const amount = Number($('donationAmount').value);
+      const alloc = getAllocations();
+      const allocated = alloc.reduce((s, a) => s + a.amount, 0);
+
+      if (!alloc.length || Math.abs(amount - allocated) > 0.005) {
+        showDialog({
+          icon: '⚠️',
+          title: 'Allocation Mismatch',
+          message: `The allocated purpose amounts (${fmt(allocated)}) must equal the Total Contribution (${fmt(amount)}).`
+        });
+        return;
+      }
+
+      const nextNum = Math.max(receiptSeq, contributions.length + 1);
+      const record = {
+        id: Date.now(),
+        receipt: 'SVK-' + String(nextNum).padStart(4, '0'),
+        name: $('donorName').value.trim(),
+        phone: $('donorPhone').value.trim(),
+        date: $('donationDate').value,
+        amount,
+        method: $('paymentMode').value,
+        note: $('donationNote').value.trim(),
+        allocations: alloc
+      };
+
+      receiptSeq = nextNum + 1;
+      const saved = await saveContributionRecord(record);
+      if (saved) {
+        showReceiptModal(record);
+        resetContributionForm();
+      }
+    });
+
+    $('expenseForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const record = {
+        id: Date.now(),
+        item: $('expenseItem').value.trim(),
+        vendor: $('expenseVendor').value.trim(),
+        amount: Number($('expenseAmount').value),
+        date: $('expenseDate').value,
+        category: $('expenseCategory').value,
+        method: $('expensePayment').value,
+        note: $('expenseNote').value.trim()
+      };
+      const saved = await saveExpenseRecord(record);
+      if (saved) {
+        $('expenseForm').reset();
+        $('expenseDate').value = today();
+        showDialog({ icon: '✅', title: 'Expense Saved', message: `${record.item} (${fmt(record.amount)}) has been recorded.` });
+      }
+    });
+
+    /* ============================================================================
+       ANALYTICS, VISUAL CHARTS & RENDERING
+       ============================================================================ */
+    const sum = (arr) => arr.reduce((s, x) => s + Number(x.amount || 0), 0);
+    const pct = (a, b) => (b ? (100 * a) / b : 0);
+
+    function groupedDonors() {
+      const m = {};
+      contributions.forEach(c => {
+        const k = c.name.trim().toLowerCase();
+        if (!m[k]) m[k] = { name: c.name.trim(), total: 0, count: 0 };
+        m[k].total += Number(c.amount);
+        m[k].count++;
+      });
+      return Object.values(m).sort((a, b) => b.total - a.total);
+    }
+
+    function groupAllocations() {
+      const m = {};
+      contributions.forEach(c => (c.allocations || []).forEach(a => {
+        m[a.purpose] = (m[a.purpose] || 0) + Number(a.amount);
+      }));
+      return m;
+    }
+
+    function groupExpenses() {
+      const m = {};
+      expenses.forEach(e => {
+        m[e.category] = (m[e.category] || 0) + Number(e.amount);
+      });
+      return m;
+    }
+
+    function progressBarHTML(label, value, total, colorClass = 'bg-[#D95D14]') {
+      const p = pct(value, total);
+      return `
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between gap-2 text-sm sm:text-base">
+            <span class="font-bold text-stone-800">${esc(label)}</span>
+            <span class="font-extrabold text-stone-900 whitespace-nowrap">${fmt(value)} <span class="text-xs font-semibold text-stone-500">(${p.toFixed(1)}%)</span></span>
+          </div>
+          <div class="w-full h-3.5 rounded-full bg-stone-200/80 overflow-hidden">
+            <div class="h-full rounded-full ${colorClass} transition-all duration-500" style="width:${Math.min(100, p)}%"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderExpenseDonutSVG(expenseMap, totalOut) {
+      const entries = Object.entries(expenseMap).sort((a, b) => b[1] - a[1]);
+      if (!entries.length || totalOut <= 0) {
+        return `<div class="text-center py-10 text-stone-400 font-semibold">No expenses recorded yet to chart.</div>`;
+      }
+
+      const radius = 64;
+      const circumference = 2 * Math.PI * radius;
+      let accumulatedPct = 0;
+
+      const segments = entries.map(([cat, val], idx) => {
+        const share = val / totalOut;
+        const dash = share * circumference;
+        const offset = -accumulatedPct * circumference;
+        accumulatedPct += share;
+        const color = CHART_COLORS[idx % CHART_COLORS.length];
+        return `<circle cx="90" cy="90" r="${radius}" fill="transparent" stroke="${color}" stroke-width="24"
+          stroke-dasharray="${dash} ${circumference - dash}" stroke-dashoffset="${offset}" />`;
+      }).join('');
+
+      const legend = entries.slice(0, 6).map(([cat, val], idx) => {
+        const color = CHART_COLORS[idx % CHART_COLORS.length];
+        return `
+          <div class="flex items-center justify-between gap-2 text-xs sm:text-sm">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-3 h-3 rounded-full shrink-0" style="background:${color}"></span>
+              <span class="font-semibold text-stone-700 truncate">${esc(cat)}</span>
+            </div>
+            <span class="font-extrabold text-stone-900 shrink-0">${pct(val, totalOut).toFixed(0)}%</span>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="flex flex-col sm:flex-row lg:flex-col items-center gap-5 w-full">
+          <div class="relative w-44 h-44 shrink-0">
+            <svg viewBox="0 0 180 180" class="w-full h-full -rotate-90">
+              <circle cx="90" cy="90" r="${radius}" fill="transparent" stroke="#F1F5F9" stroke-width="24" />
+              ${segments}
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+              <span class="text-[11px] font-bold uppercase text-stone-500">Spent</span>
+              <span class="text-sm font-black text-rose-700 px-2">${fmt(totalOut)}</span>
+            </div>
+          </div>
+          <div class="w-full space-y-2">${legend}</div>
+        </div>
+      `;
+    }
+
+    function donorLeaderboardHTML(limit = 5) {
+      const donors = groupedDonors();
+      const total = sum(contributions);
+      if (!donors.length) {
+        return `<div class="py-8 text-center text-stone-500 font-medium">No contributions recorded yet.</div>`;
+      }
+      return donors.slice(0, limit).map((d, i) => {
+        const medal = ['🥇', '🥈', '🥉'][i] || '🏅';
+        const rowBg = i === 0 ? 'bg-amber-50/70 px-3 rounded-xl' : '';
+        return `
+          <div class="py-3.5 flex items-center justify-between gap-3 ${rowBg}">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="text-2xl shrink-0">${medal}</span>
+              <div class="min-w-0">
+                <p class="font-extrabold text-stone-900 text-base truncate">${esc(d.name)}</p>
+                <p class="text-xs sm:text-sm text-stone-600">${d.count} contribution${d.count === 1 ? '' : 's'} · ${pct(d.total, total).toFixed(1)}% of total</p>
+              </div>
+            </div>
+            <span class="font-black text-emerald-700 text-base sm:text-lg whitespace-nowrap">${fmt(d.total)}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function render() {
+      const income = sum(contributions);
+      const out = sum(expenses);
+      const bal = income - out;
+      const editable = canCurrentUserEdit();
+
+      // Update Tab Counts
+      $('tabCountContrib').textContent = contributions.length;
+      $('tabCountExpense').textContent = expenses.length;
+
+      // Update Hero KPI Cards
+      $('totalIncome').textContent = fmt(income);
+      $('contributionCount').textContent = `${contributions.length} contribution${contributions.length === 1 ? '' : 's'}`;
+      $('totalExpense').textContent = fmt(out);
+      $('expenseCount').textContent = `${expenses.length} expense${expenses.length === 1 ? '' : 's'}`;
+
+      $('balance').textContent = fmt(bal);
+      $('balance').className = `text-2xl sm:text-3xl font-black mt-3 break-words ${bal < 0 ? 'text-rose-700' : 'text-emerald-700'}`;
+      $('donorCount').textContent = groupedDonors().length;
+
+      const statusBadge = $('balanceStatusBadge');
+      if (bal >= 0) {
+        statusBadge.innerHTML = '✅ Surplus Balance / கையிருப்பு';
+        statusBadge.className = 'inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-extrabold bg-emerald-100 text-emerald-900 border border-emerald-300';
+      } else {
+        statusBadge.innerHTML = '⚠️ Deficit / பற்றாக்குறை';
+        statusBadge.className = 'inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-extrabold bg-rose-100 text-rose-900 border border-rose-300';
+      }
+
+      // Income vs Expense Visual Meter
+      const maxScale = Math.max(income, out, 1);
+      $('incomeExpenseBars').innerHTML =
+        progressBarHTML('Total Contributions (வரவு)', income, maxScale, 'bg-emerald-600') +
+        progressBarHTML('Total Expenses (செலவு)', out, maxScale, 'bg-rose-600');
+
+      const ga = groupAllocations();
+      const generalAmt = ga['General Fund'] || 0;
+      const specificAmt = Math.max(0, income - generalAmt);
+
+      $('fundSplitCards').innerHTML = `
+        <div class="p-3.5 rounded-xl bg-blue-50/80 border border-blue-200">
+          <span class="text-xs font-extrabold uppercase text-blue-800">General Fund (பொது நிதி)</span>
+          <p class="text-lg font-black text-blue-950 mt-0.5">${fmt(generalAmt)} <span class="text-xs font-bold text-blue-700">(${pct(generalAmt, income).toFixed(1)}%)</span></p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-200">
+          <span class="text-xs font-extrabold uppercase text-emerald-800">Purpose Ubayam (குறிப்பிட்ட உபயம்)</span>
+          <p class="text-lg font-black text-emerald-950 mt-0.5">${fmt(specificAmt)} <span class="text-xs font-bold text-emerald-700">(${pct(specificAmt, income).toFixed(1)}%)</span></p>
+        </div>
+      `;
+
+      // Expense Donut Chart
+      const ec = groupExpenses();
+      $('expenseDonutContainer').innerHTML = renderExpenseDonutSVG(ec, out);
+
+      // Top Donors & Expense Breakdown Bars
+      $('topDonors').innerHTML = donorLeaderboardHTML(5);
+      $('dashboardCategories').innerHTML = Object.keys(ec).length
+        ? Object.entries(ec).sort((a, b) => b[1] - a[1]).map(([k, v]) => progressBarHTML(k, v, out, 'bg-rose-600')).join('')
+        : '<div class="py-8 text-center text-stone-500 font-medium">No expenses recorded yet.</div>';
+
+      // Sponsorship by Purpose
+      $('dashboardSponsors').innerHTML = Object.keys(ga).length
+        ? Object.entries(ga).sort((a, b) => b[1] - a[1]).map(([k, v]) =>
+            progressBarHTML(k, v, income, k === 'General Fund' ? 'bg-blue-600' : 'bg-[#D95D14]')
+          ).join('')
+        : '<div class="col-span-2 py-6 text-center text-stone-500 font-medium">No sponsorship allocations recorded yet.</div>';
+
+      // Filter & Render Contribution Register
+      const cQuery = ($('contribSearch')?.value || '').trim().toLowerCase();
+      const cPurpose = $('contribPurposeFilter')?.value || '';
+      const filteredContribs = [...contributions]
+        .sort((a, b) => b.id - a.id)
+        .filter(c => {
+          const matchesText = !cQuery ||
+            c.name.toLowerCase().includes(cQuery) ||
+            c.receipt.toLowerCase().includes(cQuery) ||
+            (c.note || '').toLowerCase().includes(cQuery);
+          const matchesPurpose = !cPurpose ||
+            (c.allocations || []).some(a => a.purpose === cPurpose);
+          return matchesText && matchesPurpose;
+        });
+
+      $('contributionRows').innerHTML = filteredContribs.length
+        ? filteredContribs.map(c => `
+          <tr class="hover:bg-amber-50/40 transition">
+            <td class="py-3.5 px-4 whitespace-nowrap">
+              <span class="inline-block px-2.5 py-1 rounded-full bg-amber-100 text-[#7C2618] font-extrabold text-xs">${esc(c.receipt)}</span>
+            </td>
+            <td class="py-3.5 px-4">
+              <div class="font-extrabold text-stone-900">${esc(c.name)}</div>
+              ${c.phone ? `<div class="text-xs text-stone-500">${esc(c.phone)}</div>` : ''}
+              ${c.note ? `<div class="text-xs text-amber-800 italic mt-0.5">${esc(c.note)}</div>` : ''}
+            </td>
+            <td class="py-3.5 px-4 whitespace-nowrap text-stone-700 font-medium">${esc(c.date)}</td>
+            <td class="py-3.5 px-4 whitespace-nowrap font-black text-emerald-700 text-base">${fmt(c.amount)}</td>
+            <td class="py-3.5 px-4 text-xs sm:text-sm text-stone-700 space-y-0.5">
+              ${(c.allocations || []).map(a => `<div><span class="font-bold">${esc(a.purpose)}:</span> ${fmt(a.amount)}</div>`).join('')}
+            </td>
+            <td class="py-3.5 px-4 whitespace-nowrap">
+              <span class="px-2.5 py-1 rounded-lg bg-stone-100 text-stone-700 font-bold text-xs">${esc(c.method)}</span>
+            </td>
+            <td class="py-3.5 px-4 whitespace-nowrap text-right space-x-1.5 no-print">
+              <button type="button" onclick="receiptById(${c.id})"
+                class="min-h-[38px] px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-[#5E1914] font-extrabold text-xs transition">
+                🧾 Receipt
+              </button>
+              ${editable ? `
+                <button type="button" onclick="confirmDeleteContribution(${c.id})"
+                  class="min-h-[38px] px-3 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 font-extrabold text-xs transition">
+                  Delete
+                </button>
+              ` : ''}
+            </td>
+          </tr>
+        `).join('')
+        : `<tr><td colspan="7" class="py-8 text-center text-stone-500 font-medium">No matching contribution records found.</td></tr>`;
+
+      // Filter & Render Expense Register
+      const eQuery = ($('expenseSearch')?.value || '').trim().toLowerCase();
+      const eCat = $('expenseCategoryFilter')?.value || '';
+      const filteredExpenses = [...expenses]
+        .sort((a, b) => b.id - a.id)
+        .filter(x => {
+          const matchesText = !eQuery ||
+            x.item.toLowerCase().includes(eQuery) ||
+            (x.vendor || '').toLowerCase().includes(eQuery) ||
+            (x.note || '').toLowerCase().includes(eQuery);
+          const matchesCat = !eCat || x.category === eCat;
+          return matchesText && matchesCat;
+        });
+
+      $('expenseRows').innerHTML = filteredExpenses.length
+        ? filteredExpenses.map(x => `
+          <tr class="hover:bg-rose-50/30 transition">
+            <td class="py-3.5 px-4 whitespace-nowrap text-stone-700 font-medium">${esc(x.date)}</td>
+            <td class="py-3.5 px-4">
+              <div class="font-extrabold text-stone-900">${esc(x.item)}</div>
+              ${x.note ? `<div class="text-xs text-stone-500 mt-0.5">${esc(x.note)}</div>` : ''}
+            </td>
+            <td class="py-3.5 px-4 text-stone-700">${esc(x.vendor || '—')}</td>
+            <td class="py-3.5 px-4 whitespace-nowrap">
+              <span class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-900 border border-rose-200 font-bold text-xs">${esc(x.category)}</span>
+            </td>
+            <td class="py-3.5 px-4 whitespace-nowrap font-black text-rose-700 text-base">${fmt(x.amount)}</td>
+            <td class="py-3.5 px-4 whitespace-nowrap text-right no-print">
+              ${editable ? `
+                <button type="button" onclick="confirmDeleteExpense(${x.id})"
+                  class="min-h-[38px] px-3 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 font-extrabold text-xs transition">
+                  Delete
+                </button>
+              ` : '<span class="text-xs text-stone-400">Read-only</span>'}
+            </td>
+          </tr>
+        `).join('')
+        : `<tr><td colspan="6" class="py-8 text-center text-stone-500 font-medium">No matching expense records found.</td></tr>`;
+
+      // Detailed Reports Section
+      $('donorReport').innerHTML = donorLeaderboardHTML(500);
+      $('sponsorReport').innerHTML = Object.keys(ga).length
+        ? Object.entries(ga).sort((a, b) => b[1] - a[1]).map(([k, v]) => progressBarHTML(k, v, income, 'bg-emerald-600')).join('')
+        : '<div class="py-6 text-center text-stone-500">No sponsorship data.</div>';
+      $('expenseReport').innerHTML = Object.keys(ec).length
+        ? Object.entries(ec).sort((a, b) => b[1] - a[1]).map(([k, v]) => progressBarHTML(k, v, out, 'bg-rose-600')).join('')
+        : '<div class="py-6 text-center text-stone-500">No expense data.</div>';
+
+      $('generalReport').innerHTML = `
+        <div class="flex justify-between py-1.5 border-b border-stone-100"><span>General Fund Contributions:</span><strong>${fmt(generalAmt)} (${pct(generalAmt, income).toFixed(1)}%)</strong></div>
+        <div class="flex justify-between py-1.5 border-b border-stone-100"><span>Purpose-Specific Ubayam:</span><strong>${fmt(specificAmt)} (${pct(specificAmt, income).toFixed(1)}%)</strong></div>
+        <div class="flex justify-between py-1.5"><span>Total Collection:</span><strong class="text-emerald-700">${fmt(income)}</strong></div>
+      `;
+
+      $('financialSummary').innerHTML = `
+        <div class="flex justify-between py-1.5 border-b border-stone-100"><span>Total Contributions (வரவு):</span><strong class="text-emerald-700">${fmt(income)}</strong></div>
+        <div class="flex justify-between py-1.5 border-b border-stone-100"><span>Total Expenses (செலவு):</span><strong class="text-rose-700">${fmt(out)}</strong></div>
+        <div class="flex justify-between py-1.5 border-b border-stone-100"><span>Net Available Balance:</span><strong class="${bal < 0 ? 'text-rose-700' : 'text-emerald-700'} text-lg">${fmt(bal)}</strong></div>
+        <div class="flex justify-between py-1.5"><span>Total Unique Devotees:</span><strong>${groupedDonors().length}</strong></div>
+      `;
+    }
+
+    window.render = render;
+
+    window.confirmDeleteContribution = (id) => {
+      showDialog({
+        icon: '🗑️',
+        title: 'Delete Contribution?',
+        message: 'Are you sure you want to permanently remove this contribution and its receipt record?',
+        confirmText: 'Yes, Delete',
+        onConfirm: () => removeContributionRecord(id)
+      });
+    };
+
+    window.confirmDeleteExpense = (id) => {
+      showDialog({
+        icon: '🗑️',
+        title: 'Delete Expense?',
+        message: 'Are you sure you want to permanently remove this expense entry?',
+        confirmText: 'Yes, Delete',
+        onConfirm: () => removeExpenseRecord(id)
+      });
+    };
+
+    /* ============================================================================
+       OFFICIAL TEMPLE RECEIPT MODAL & PRINT
+       ============================================================================ */
+    window.receiptById = (id) => {
+      const c = contributions.find(x => x.id === id);
+      if (c) showReceiptModal(c);
+    };
+
+    function showReceiptModal(c) {
+      currentReceiptObj = c;
+      $('receiptModalContent').innerHTML = `
+        <div class="border-2 border-[#D95D14] rounded-2xl p-5 sm:p-7 bg-[#FFFDF9] text-stone-900">
+          <div class="text-center border-b-2 border-dashed border-amber-300 pb-4">
+            <div class="text-2xl mb-1">🙏 🪔 🙏</div>
+            <h2 class="text-xl sm:text-2xl font-black text-[#5E1914]">ஸ்ரீ விநாயகர் கோவில்</h2>
+            <h3 class="text-lg font-extrabold text-[#D95D14]">Sri Vinayagar Kovil</h3>
+            <p class="text-xs sm:text-sm font-bold text-stone-600 mt-1">Official Poojai Contribution Receipt · 20 December 2026</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 py-4 text-sm border-b border-stone-200">
+            <div><span class="text-stone-500 font-semibold">Receipt No:</span> <strong class="text-[#5E1914]">${esc(c.receipt)}</strong></div>
+            <div class="text-right"><span class="text-stone-500 font-semibold">Date:</span> <strong>${esc(c.date)}</strong></div>
+            <div class="col-span-2"><span class="text-stone-500 font-semibold">Received From:</span> <strong class="text-base">${esc(c.name)}</strong></div>
+            <div><span class="text-stone-500 font-semibold">Mobile:</span> <strong>${esc(c.phone || '—')}</strong></div>
+            <div class="text-right"><span class="text-stone-500 font-semibold">Mode:</span> <strong>${esc(c.method)}</strong></div>
+          </div>
+
+          <div class="py-4">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-stone-500 mb-2">Contribution Purpose Allocation</p>
+            <table class="w-full text-sm">
+              <tbody>
+                ${(c.allocations || []).map(a => `
+                  <tr class="border-b border-stone-100">
+                    <td class="py-2 font-semibold text-stone-800">${esc(a.purpose)}</td>
+                    <td class="py-2 text-right font-extrabold text-stone-900">${fmt(a.amount)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 flex items-center justify-between">
+            <span class="font-extrabold text-emerald-950 text-base">Total Received</span>
+            <span class="text-2xl font-black text-emerald-700">${fmt(c.amount)}</span>
+          </div>
+
+          ${c.note ? `<p class="text-xs text-stone-600 mt-3"><strong>Note:</strong> ${esc(c.note)}</p>` : ''}
+
+          <div class="mt-6 pt-4 border-t border-dashed border-stone-300 flex items-end justify-between text-xs text-stone-600">
+            <div>
+              <p class="font-semibold text-stone-800">Thank you for your generous devotion.</p>
+              <p>May Lord Sri Vinayagar bless you and your family.</p>
+            </div>
+            <div class="text-right">
+              <div class="w-32 border-b border-stone-400 mb-1"></div>
+              <span class="font-bold">Committee Sign</span>
+            </div>
+          </div>
+        </div>
+      `;
+      $('receiptModal').classList.remove('hidden');
+    }
+
+    window.printReceiptWindow = () => {
+      if (!currentReceiptObj) return;
+      const c = currentReceiptObj;
+      const w = window.open('', '_blank', 'width=720,height=820');
+      if (!w) {
+        window.print();
+        return;
+      }
+      w.document.write(`<!doctype html><html><head><title>${esc(c.receipt)} - Sri Vinayagar Kovil</title>
+        <style>body{font-family:Arial,sans-serif;padding:32px;color:#1e293b}.box{max-width:600px;margin:auto;border:2px solid #d95d14;border-radius:14px;padding:28px}.center{text-align:center}.dash{border-top:1px dashed #94a3b8;margin:18px 0}table{width:100%;border-collapse:collapse}td{padding:9px 4px;border-bottom:1px solid #e2e8f0}.tot{background:#ecfdf5;padding:14px;border-radius:10px;display:flex;justify-content:space-between;font-size:20px;font-weight:bold;color:#047857;margin-top:14px}</style>
+        </head><body><div class="box"><div class="center"><h2>🙏 ஸ்ரீ விநாயகர் கோவில் 🙏</h2><h3>Sri Vinayagar Kovil</h3><p>Official Poojai Contribution Receipt · 20 December 2026</p></div><div class="dash"></div>
+        <p><b>Receipt No:</b> ${esc(c.receipt)} &nbsp;|&nbsp; <b>Date:</b> ${esc(c.date)}</p>
+        <p><b>Received from:</b> ${esc(c.name)}</p>
+        <p><b>Mobile:</b> ${esc(c.phone || '—')} &nbsp;|&nbsp; <b>Payment:</b> ${esc(c.method)}</p>
+        <div class="dash"></div>
+        <table>${(c.allocations || []).map(a => `<tr><td>${esc(a.purpose)}</td><td style="text-align:right"><b>${fmt(a.amount)}</b></td></tr>`).join('')}</table>
+        <div class="tot"><span>Total Contribution</span><span>${fmt(c.amount)}</span></div>
+        <p style="margin-top:12px"><b>Note:</b> ${esc(c.note || '—')}</p>
+        <p style="margin-top:36px;text-align:right">Authorized Committee Signature: ___________________</p>
+        </div></body></html>`);
+      w.document.close();
+      setTimeout(() => w.print(), 300);
+    };
+
+    /* ============================================================================
+       CSV EXPORTS & JSON BACKUP / RESTORE
+       ============================================================================ */
+    window.downloadCSV = (type) => {
+      const rows = type === 'contributions' ? contributions : expenses;
+      if (!rows.length) {
+        showDialog({ icon: 'ℹ️', title: 'No Records', message: `There are no ${type} records to export yet.` });
+        return;
+      }
+      const flat = rows.map(x => type === 'contributions'
+        ? {
+            receipt: x.receipt,
+            name: x.name,
+            mobile: x.phone,
+            date: x.date,
+            total: x.amount,
+            method: x.method,
+            allocations: (x.allocations || []).map(a => `${a.purpose}: ${a.amount}`).join(' | '),
+            note: x.note
+          }
+        : {
+            date: x.date,
+            description: x.item,
+            vendor: x.vendor,
+            category: x.category,
+            amount: x.amount,
+            payment: x.method,
+            note: x.note
+          });
+      const keys = Object.keys(flat[0]);
+      const csv = [
+        keys.join(','),
+        ...flat.map(r => keys.map(k => '"' + String(r[k] ?? '').replace(/"/g, '""') + '"').join(','))
+      ].join('\r\n');
+      const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' });
+      downloadBlob(blob, `vinayagar-${type}-2026.csv`);
+    };
+
+    function downloadBlob(blob, name) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    window.exportBackup = () => {
+      downloadBlob(
+        new Blob([JSON.stringify({ version: 2, exportedAt: new Date().toISOString(), contributions, expenses, receiptSeq }, null, 2)], { type: 'application/json' }),
+        'vinayagar-poojai-backup-2026.json'
+      );
+    };
+
+    window.triggerImportBackup = () => {
+      if (!canCurrentUserEdit()) {
+        showDialog({ icon: '🔒', title: 'Admin Only', message: 'Only the 4 authorized committee admins can import backup data.' });
+        return;
+      }
+      $('importFile').click();
+    };
+
+    window.importBackup = (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const d = JSON.parse(r.result);
+          if (!Array.isArray(d.contributions) || !Array.isArray(d.expenses)) throw new Error('Invalid format');
+          showDialog({
+            icon: '⬆️',
+            title: 'Restore Backup Data?',
+            message: `This will import ${d.contributions.length} contributions and ${d.expenses.length} expenses. Proceed?`,
+            confirmText: 'Import Now',
+            onConfirm: async () => {
+              receiptSeq = Number(d.receiptSeq) || 1;
+              if (isCloudConnected && db) {
+                for (const c of d.contributions) {
+                  await setDoc(doc(db, 'svk_poojai_2026', 'main', 'contributions', String(c.id)), c);
+                }
+                for (const ex of d.expenses) {
+                  await setDoc(doc(db, 'svk_poojai_2026', 'main', 'expenses', String(ex.id)), ex);
+                }
+                await setDoc(doc(db, 'svk_poojai_2026', 'main'), { receiptSeq }, { merge: true });
+              } else {
+                contributions = d.contributions;
+                expenses = d.expenses;
+                saveLocalData();
+                render();
+              }
+              showDialog({ icon: '✅', title: 'Backup Imported', message: 'All records have been restored successfully.' });
+            }
+          });
+        } catch {
+          showDialog({ icon: '❌', title: 'Invalid File', message: 'The selected JSON backup file could not be read.' });
+        }
+        e.target.value = '';
+      };
+      r.readAsText(f);
+    };
+
+    /* ============================================================================
+       INITIALIZE ON LOAD
+       ============================================================================ */
+    $('donationDate').value = today();
+    $('expenseDate').value = today();
+    addAllocation();
+    initFirebaseBackend();
+  </script>
+</body>
+</html>
