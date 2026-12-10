@@ -1,8 +1,8 @@
-<!DOCTYPE html>
+responsive_html = '''<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>ஸ்ரீ ஓம் சக்தி விநாயகர் கோவில் | Om Sakthi Vinayagar Temple – Poojai Accounts 2026</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,17 +37,27 @@
     html {
       font-size: 16px;
       scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
     }
     html.elder-mode {
-      font-size: 19px;
+      font-size: 18.5px;
     }
     body {
       background-color: #FDF8F2;
       color: #1E293B;
+      overflow-x: hidden;
     }
     button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
       outline: 3px solid #D95D14;
       outline-offset: 2px;
+    }
+    /* Hide horizontal scrollbar on tab bars while keeping smooth touch swipe */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
     ::-webkit-scrollbar {
       width: 8px;
@@ -60,10 +70,14 @@
       background: #C29B70;
       border-radius: 9999px;
     }
+    .safe-pb {
+      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+    }
     @media print {
       body {
         background: #FFFFFF !important;
         color: #000000 !important;
+        padding-bottom: 0 !important;
       }
       .no-print {
         display: none !important;
@@ -81,65 +95,69 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-amber-200 selection:text-amber-950">
+<body class="min-h-screen flex flex-col antialiased selection:bg-amber-200 selection:text-amber-950 pb-20 md:pb-0">
 
-  <!-- TOP ACCESSIBILITY & STATUS BAR -->
+  <!-- TOP ACCESSIBILITY & STATUS BAR (Adapts across Mobile, Tablet & Desktop) -->
   <div class="bg-[#3E100C] text-amber-50 border-b border-amber-900/50 no-print">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
-        <span id="connectionBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-emerald-950/90 text-emerald-200 border border-emerald-500/40">
-          <span id="connectionDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span id="connectionText">Connecting Cloud...</span>
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 sm:py-2.5 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+      <div class="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
+        <span id="connectionBadge" class="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs md:text-sm font-bold bg-emerald-950/90 text-emerald-200 border border-emerald-500/40 shrink-0">
+          <span id="connectionDot" class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="connectionText">Connecting...</span>
         </span>
-        <span id="roleBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-emerald-950/80 text-emerald-200 border border-emerald-500/40">👁️ Public View (Read-Only / பார்வையாளர்)</span>
+        <span id="roleBadge" class="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs md:text-sm font-bold bg-emerald-950/80 text-emerald-200 border border-emerald-500/40 truncate max-w-[175px] sm:max-w-xs md:max-w-none">👁️ Public View</span>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2">
-        <button id="btnElderToggle" type="button" onclick="toggleElderMode()" class="min-h-[40px] px-3.5 py-1.5 rounded-xl bg-amber-100/15 hover:bg-amber-100/25 text-amber-50 font-bold text-sm border border-amber-300/30 transition flex items-center gap-1.5" title="Increase text size for easy reading">
-          <span class="text-base font-extrabold">A+</span>
-          <span id="elderToggleLabel">Large Text</span>
+      <div class="flex items-center gap-1.5 sm:gap-2 ml-auto sm:ml-0">
+        <button id="btnElderToggle" type="button" onclick="toggleElderMode()" class="min-h-[38px] sm:min-h-[40px] px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-amber-100/15 hover:bg-amber-100/25 text-amber-50 font-bold text-xs sm:text-sm border border-amber-300/30 transition flex items-center gap-1 sm:gap-1.5" title="Increase text size for easy reading">
+          <span class="text-sm sm:text-base font-extrabold">A+</span>
+          <span id="elderToggleLabel" class="hidden sm:inline">Large Text</span>
         </button>
 
-        <button id="btnCloudSetup" type="button" onclick="openSetupModal()" class="min-h-[40px] px-3.5 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 font-bold text-sm border border-amber-400/40 transition flex items-center gap-1.5">
-          ☁️ <span>Cloud &amp; Rules</span>
+        <button id="btnCloudSetup" type="button" onclick="openSetupModal()" class="min-h-[38px] sm:min-h-[40px] px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 font-bold text-xs sm:text-sm border border-amber-400/40 transition flex items-center gap-1 sm:gap-1.5" title="Cloud Sync & Security Rules">
+          <span>☁️</span>
+          <span class="hidden md:inline">Cloud &amp; Rules</span>
+          <span class="md:hidden">Rules</span>
         </button>
 
-        <button id="btnAdminAuth" type="button" onclick="openAuthModal()" class="min-h-[40px] px-4 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-stone-950 font-extrabold text-sm shadow transition flex items-center gap-1.5">
-          🔐 <span id="adminAuthLabel">Admin Login (Committee)</span>
+        <button id="btnAdminAuth" type="button" onclick="openAuthModal()" class="min-h-[38px] sm:min-h-[40px] px-3 sm:px-4 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-stone-950 font-extrabold text-xs sm:text-sm shadow transition flex items-center gap-1 sm:gap-1.5">
+          <span>🔐</span>
+          <span id="adminAuthLabel" class="hidden sm:inline">Admin Login</span>
+          <span id="adminAuthLabelMobile" class="sm:hidden">Admin</span>
         </button>
       </div>
     </div>
   </div>
 
-  <!-- TEMPLE HERO HEADER -->
+  <!-- TEMPLE HERO HEADER (Responsive typography & action buttons for Mobile / Tablet / Desktop) -->
   <header class="bg-gradient-to-br from-[#5E1914] via-[#8A2C17] to-[#D95D14] text-white shadow-lg relative overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-7 sm:py-9 relative z-10">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-7 lg:py-9 relative z-10">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 sm:gap-6">
         <div class="text-center lg:text-left">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-amber-200/30 text-amber-100 text-sm font-bold mb-3">
+          <div class="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-amber-200/30 text-amber-100 text-xs sm:text-sm font-bold mb-2.5 sm:mb-3">
             <span>🙏 🪔 🙏</span>
-            <span>20 December 2026 · Poojai Accounts &amp; Transparency Portal</span>
+            <span>20 December 2026 · Poojai Accounts</span>
           </div>
-          <h1 class="text-2xl sm:text-4xl font-black tracking-tight leading-tight text-white drop-shadow-sm">
+          <h1 class="text-xl sm:text-3xl lg:text-4xl font-black tracking-tight leading-tight text-white drop-shadow-sm">
             ஸ்ரீ ஓம் சக்தி விநாயகர் கோவில்
           </h1>
-          <p class="text-xl sm:text-2xl font-extrabold text-amber-200 mt-0.5">
+          <p class="text-base sm:text-xl lg:text-2xl font-extrabold text-amber-200 mt-0.5">
             Om Sakthi Vinayagar Temple – Poojai Accounts 2026
           </p>
-          <p class="text-sm sm:text-base text-amber-100/90 mt-2 max-w-2xl mx-auto lg:mx-0 font-medium">
+          <p class="text-xs sm:text-sm lg:text-base text-amber-100/90 mt-1.5 sm:mt-2 max-w-2xl mx-auto lg:mx-0 font-medium">
             வரவு மற்றும் செலவு கணக்குகள் · Real-time transparent accounting for devotees &amp; committee members.
           </p>
         </div>
 
-        <div class="flex flex-wrap items-center justify-center lg:justify-end gap-2.5 no-print">
-          <button type="button" onclick="exportBackup()" class="min-h-[46px] px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm border border-white/25 backdrop-blur-sm transition flex items-center gap-2">
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-center lg:justify-end gap-2 sm:gap-2.5 no-print">
+          <button type="button" onclick="exportBackup()" class="min-h-[44px] sm:min-h-[46px] px-3.5 sm:px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs sm:text-sm border border-white/25 backdrop-blur-sm transition flex items-center justify-center gap-1.5 sm:gap-2">
             ⬇️ <span>Export JSON</span>
           </button>
-          <button id="btnImportTrigger" type="button" onclick="triggerImportBackup()" class="hidden min-h-[46px] px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm border border-white/25 backdrop-blur-sm transition flex items-center gap-2">
+          <button id="btnImportTrigger" type="button" onclick="triggerImportBackup()" class="hidden min-h-[44px] sm:min-h-[46px] px-3.5 sm:px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs sm:text-sm border border-white/25 backdrop-blur-sm transition flex items-center justify-center gap-1.5 sm:gap-2">
             ⬆️ <span>Import Backup</span>
           </button>
           <input id="importFile" type="file" accept=".json" class="hidden" onchange="importBackup(event)">
-          <button type="button" onclick="window.print()" class="min-h-[46px] px-4 py-2.5 rounded-xl bg-white text-[#5E1914] hover:bg-amber-50 font-extrabold text-sm shadow-md transition flex items-center gap-2">
+          <button type="button" onclick="window.print()" class="col-span-2 sm:col-span-1 min-h-[44px] sm:min-h-[46px] px-4 py-2 rounded-xl bg-white text-[#5E1914] hover:bg-amber-50 font-extrabold text-xs sm:text-sm shadow-md transition flex items-center justify-center gap-1.5 sm:gap-2">
             🖨️ <span>Print Summary</span>
           </button>
         </div>
@@ -147,204 +165,204 @@
     </div>
   </header>
 
-  <!-- MAIN NAVIGATION TABS -->
-  <div class="bg-white border-b border-amber-200/80 sticky top-0 z-30 shadow-sm no-print">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6">
-      <nav class="flex overflow-x-auto gap-2 py-2.5" aria-label="Main Sections">
-        <button type="button" data-tab="dashboard" class="tab-btn active min-h-[48px] px-4 sm:px-5 py-2.5 rounded-xl font-extrabold text-sm sm:text-base whitespace-nowrap transition flex items-center gap-2 bg-[#5E1914] text-white shadow-sm">
+  <!-- TABLET & DESKTOP TOP NAVIGATION TABS (Hidden on Mobile where Bottom App Bar takes over) -->
+  <div class="hidden md:block bg-white border-b border-amber-200/80 sticky top-0 z-30 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <nav class="grid grid-cols-4 gap-2.5 py-2.5" aria-label="Main Sections">
+        <button type="button" data-tab="dashboard" class="tab-btn active min-h-[48px] px-4 py-2.5 rounded-xl font-extrabold text-sm lg:text-base transition flex items-center justify-center gap-2 bg-[#5E1914] text-white shadow-sm">
           <span>📊</span>
-          <span>Dashboard <span class="hidden sm:inline font-semibold opacity-90">(முகப்பு)</span></span>
+          <span>Dashboard <span class="hidden lg:inline font-semibold opacity-90">(முகப்பு)</span></span>
         </button>
-        <button type="button" data-tab="contributions" class="tab-btn min-h-[48px] px-4 sm:px-5 py-2.5 rounded-xl font-extrabold text-sm sm:text-base whitespace-nowrap transition flex items-center gap-2 bg-amber-50/80 text-stone-700 hover:bg-amber-100 border border-amber-200/70">
+        <button type="button" data-tab="contributions" class="tab-btn min-h-[48px] px-4 py-2.5 rounded-xl font-extrabold text-sm lg:text-base transition flex items-center justify-center gap-2 bg-amber-50/80 text-stone-700 hover:bg-amber-100 border border-amber-200/70">
           <span>🙏</span>
-          <span>Contributions <span class="hidden sm:inline font-semibold opacity-80">(வரவு)</span></span>
-          <span id="tabCountContrib" class="ml-1 px-2 py-0.5 text-xs rounded-full bg-emerald-100 text-emerald-800 font-bold">0</span>
+          <span>Contributions <span class="hidden lg:inline font-semibold opacity-80">(வரவு)</span></span>
+          <span id="tabCountContrib" class="px-2 py-0.5 text-xs rounded-full bg-emerald-100 text-emerald-800 font-bold">0</span>
         </button>
-        <button type="button" data-tab="expenses" class="tab-btn min-h-[48px] px-4 sm:px-5 py-2.5 rounded-xl font-extrabold text-sm sm:text-base whitespace-nowrap transition flex items-center gap-2 bg-amber-50/80 text-stone-700 hover:bg-amber-100 border border-amber-200/70">
+        <button type="button" data-tab="expenses" class="tab-btn min-h-[48px] px-4 py-2.5 rounded-xl font-extrabold text-sm lg:text-base transition flex items-center justify-center gap-2 bg-amber-50/80 text-stone-700 hover:bg-amber-100 border border-amber-200/70">
           <span>🧾</span>
-          <span>Expenses <span class="hidden sm:inline font-semibold opacity-80">(செலவு)</span></span>
-          <span id="tabCountExpense" class="ml-1 px-2 py-0.5 text-xs rounded-full bg-rose-100 text-rose-800 font-bold">0</span>
+          <span>Expenses <span class="hidden lg:inline font-semibold opacity-80">(செலவு)</span></span>
+          <span id="tabCountExpense" class="px-2 py-0.5 text-xs rounded-full bg-rose-100 text-rose-800 font-bold">0</span>
         </button>
-        <button type="button" data-tab="reports" class="tab-btn min-h-[48px] px-4 sm:px-5 py-2.5 rounded-xl font-extrabold text-sm sm:text-base whitespace-nowrap transition flex items-center gap-2 bg-amber-50/80 text-stone-700 hover:bg-amber-100 border border-amber-200/70">
+        <button type="button" data-tab="reports" class="tab-btn min-h-[48px] px-4 py-2.5 rounded-xl font-extrabold text-sm lg:text-base transition flex items-center justify-center gap-2 bg-amber-50/80 text-stone-700 hover:bg-amber-100 border border-amber-200/70">
           <span>📈</span>
-          <span>Reports <span class="hidden sm:inline font-semibold opacity-80">(அறிக்கை)</span></span>
+          <span>Reports <span class="hidden lg:inline font-semibold opacity-80">(அறிக்கை)</span></span>
         </button>
       </nav>
     </div>
   </div>
 
   <!-- READ-ONLY / ADMIN STATUS BANNER -->
-  <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-5 no-print">
-    <div id="accessNoticeBanner" class="rounded-2xl bg-amber-50 border-2 border-amber-300/80 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
-      <div class="flex items-start sm:items-center gap-3">
-        <span class="text-2xl shrink-0">🛡️</span>
+  <div class="max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-5 no-print">
+    <div id="accessNoticeBanner" class="rounded-2xl bg-amber-50 border-2 border-amber-300/80 p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+      <div class="flex items-start sm:items-center gap-2.5 sm:gap-3">
+        <span class="text-xl sm:text-2xl shrink-0">🛡️</span>
         <div>
-          <p class="font-extrabold text-amber-950 text-sm sm:text-base" id="accessNoticeTitle">Public Transparency Mode · அனைவரும் பார்க்கலாம் (Read-Only)</p>
+          <p class="font-extrabold text-amber-950 text-xs sm:text-sm md:text-base" id="accessNoticeTitle">Public Transparency Mode · அனைவரும் பார்க்கலாம் (Read-Only)</p>
           <p class="text-xs sm:text-sm text-amber-900/85 mt-0.5" id="accessNoticeDesc">Devotees and members can freely view live accounts, filter registers, and print official receipts. Only the 4 whitelisted committee admins can modify records.</p>
         </div>
       </div>
-      <button type="button" onclick="openAuthModal()" id="bannerLoginBtn" class="min-h-[44px] px-4 py-2 rounded-xl bg-[#5E1914] hover:bg-[#7C2618] text-white font-bold text-sm whitespace-nowrap transition self-start sm:self-center">🔐 Committee Admin Login</button>
+      <button type="button" onclick="openAuthModal()" id="bannerLoginBtn" class="w-full sm:w-auto min-h-[44px] px-4 py-2 rounded-xl bg-[#5E1914] hover:bg-[#7C2618] text-white font-bold text-xs sm:text-sm whitespace-nowrap transition text-center">🔐 Committee Admin Login</button>
     </div>
   </div>
 
   <!-- MAIN CONTENT CONTAINER -->
-  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 space-y-6">
+  <main class="max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 flex-1 space-y-5 sm:space-y-6">
 
     <!-- ==================== 1. DASHBOARD SECTION ==================== -->
-    <section id="dashboard" class="space-y-6">
+    <section id="dashboard" class="space-y-5 sm:space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 class="text-xl sm:text-2xl font-black text-[#5E1914]">📊 Financial Overview · நிதி நிலை சுருக்கம்</h2>
-          <p class="text-sm text-stone-600">Clear, real-time summary of temple funds for all devotees</p>
+          <h2 class="text-lg sm:text-2xl font-black text-[#5E1914]">📊 Financial Overview · நிதி நிலை சுருக்கம்</h2>
+          <p class="text-xs sm:text-sm text-stone-600">Clear, real-time summary of temple funds for all devotees</p>
         </div>
-        <span id="balanceStatusBadge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-extrabold bg-emerald-100 text-emerald-900 border border-emerald-300">✅ Surplus Balance / கையிருப்பு</span>
+        <span id="balanceStatusBadge" class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1 sm:py-1.5 rounded-full text-xs sm:text-sm font-extrabold bg-emerald-100 text-emerald-900 border border-emerald-300">✅ Surplus Balance / கையிருப்பு</span>
       </div>
 
-      <!-- 4 HERO KPI CARDS -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="print-card bg-white rounded-2xl p-5 border-2 border-emerald-200 shadow-sm relative overflow-hidden">
-          <div class="flex items-center justify-between">
-            <span class="text-sm font-extrabold uppercase tracking-wide text-emerald-800">Total Contributions</span>
-            <span class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl">💰</span>
+      <!-- 4 HERO KPI CARDS: 2x2 Grid on Mobile & Tablet, 4-Column Row on Desktop -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="print-card bg-white rounded-2xl p-3.5 sm:p-5 border-2 border-emerald-200 shadow-sm relative overflow-hidden">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-[11px] sm:text-sm font-extrabold uppercase tracking-wide text-emerald-800 leading-tight">Contributions</span>
+            <span class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-base sm:text-xl shrink-0">💰</span>
           </div>
-          <p class="text-xs font-semibold text-stone-500 mt-0.5">மொத்த வரவு (Collection)</p>
-          <div id="totalIncome" class="text-2xl sm:text-3xl font-black text-emerald-700 mt-3 break-words">₹0</div>
-          <div id="contributionCount" class="text-sm font-semibold text-stone-600 mt-2">0 contributions</div>
+          <p class="text-[11px] sm:text-xs font-semibold text-stone-500 mt-0.5">மொத்த வரவு</p>
+          <div id="totalIncome" class="text-xl sm:text-2xl lg:text-3xl font-black text-emerald-700 mt-2 sm:mt-3 break-words">₹0</div>
+          <div id="contributionCount" class="text-xs sm:text-sm font-semibold text-stone-600 mt-1 sm:mt-2">0 contributions</div>
         </div>
 
-        <div class="print-card bg-white rounded-2xl p-5 border-2 border-rose-200 shadow-sm relative overflow-hidden">
-          <div class="flex items-center justify-between">
-            <span class="text-sm font-extrabold uppercase tracking-wide text-rose-800">Total Expenses</span>
-            <span class="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center text-xl">🧾</span>
+        <div class="print-card bg-white rounded-2xl p-3.5 sm:p-5 border-2 border-rose-200 shadow-sm relative overflow-hidden">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-[11px] sm:text-sm font-extrabold uppercase tracking-wide text-rose-800 leading-tight">Expenses</span>
+            <span class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center text-base sm:text-xl shrink-0">🧾</span>
           </div>
-          <p class="text-xs font-semibold text-stone-500 mt-0.5">மொத்த செலவு (Spent)</p>
-          <div id="totalExpense" class="text-2xl sm:text-3xl font-black text-rose-700 mt-3 break-words">₹0</div>
-          <div id="expenseCount" class="text-sm font-semibold text-stone-600 mt-2">0 expenses</div>
+          <p class="text-[11px] sm:text-xs font-semibold text-stone-500 mt-0.5">மொத்த செலவு</p>
+          <div id="totalExpense" class="text-xl sm:text-2xl lg:text-3xl font-black text-rose-700 mt-2 sm:mt-3 break-words">₹0</div>
+          <div id="expenseCount" class="text-xs sm:text-sm font-semibold text-stone-600 mt-1 sm:mt-2">0 expenses</div>
         </div>
 
-        <div class="print-card bg-white rounded-2xl p-5 border-2 border-amber-300 shadow-sm relative overflow-hidden">
-          <div class="flex items-center justify-between">
-            <span class="text-sm font-extrabold uppercase tracking-wide text-amber-900">Available Balance</span>
-            <span class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-xl">🏦</span>
+        <div class="print-card bg-white rounded-2xl p-3.5 sm:p-5 border-2 border-amber-300 shadow-sm relative overflow-hidden">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-[11px] sm:text-sm font-extrabold uppercase tracking-wide text-amber-900 leading-tight">Balance</span>
+            <span class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-base sm:text-xl shrink-0">🏦</span>
           </div>
-          <p class="text-xs font-semibold text-stone-500 mt-0.5">தற்போதைய கையிருப்பு</p>
-          <div id="balance" class="text-2xl sm:text-3xl font-black mt-3 break-words text-emerald-700">₹0</div>
-          <div id="balanceSubtext" class="text-sm font-semibold text-stone-600 mt-2">Collection minus expenses</div>
+          <p class="text-[11px] sm:text-xs font-semibold text-stone-500 mt-0.5">தற்போதைய கையிருப்பு</p>
+          <div id="balance" class="text-xl sm:text-2xl lg:text-3xl font-black mt-2 sm:mt-3 break-words text-emerald-700">₹0</div>
+          <div id="balanceSubtext" class="text-xs sm:text-sm font-semibold text-stone-600 mt-1 sm:mt-2">Net available</div>
         </div>
 
-        <div class="print-card bg-white rounded-2xl p-5 border-2 border-orange-200 shadow-sm relative overflow-hidden">
-          <div class="flex items-center justify-between">
-            <span class="text-sm font-extrabold uppercase tracking-wide text-orange-900">Contributors</span>
-            <span class="w-10 h-10 rounded-xl bg-orange-100 text-orange-700 flex items-center justify-center text-xl">🙏</span>
+        <div class="print-card bg-white rounded-2xl p-3.5 sm:p-5 border-2 border-orange-200 shadow-sm relative overflow-hidden">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-[11px] sm:text-sm font-extrabold uppercase tracking-wide text-orange-900 leading-tight">Contributors</span>
+            <span class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-orange-100 text-orange-700 flex items-center justify-center text-base sm:text-xl shrink-0">🙏</span>
           </div>
-          <p class="text-xs font-semibold text-stone-500 mt-0.5">நன்கொடையாளர்கள்</p>
-          <div id="donorCount" class="text-2xl sm:text-3xl font-black text-[#D95D14] mt-3">0</div>
-          <div class="text-sm font-semibold text-stone-600 mt-2">Devotees &amp; Families</div>
+          <p class="text-[11px] sm:text-xs font-semibold text-stone-500 mt-0.5">நன்கொடையாளர்கள்</p>
+          <div id="donorCount" class="text-xl sm:text-2xl lg:text-3xl font-black text-[#D95D14] mt-2 sm:mt-3">0</div>
+          <div class="text-xs sm:text-sm font-semibold text-stone-600 mt-1 sm:mt-2">Devotees &amp; Families</div>
         </div>
       </div>
 
-      <!-- VISUAL FUND UTILIZATION METER + SVG DONUT CHART -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div class="print-card lg:col-span-7 bg-white rounded-2xl p-6 border border-amber-200/90 shadow-sm flex flex-col justify-between">
+      <!-- VISUAL FUND UTILIZATION METER + SVG DONUT CHART (Tablet 2-col, Desktop 12-col) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 sm:gap-5">
+        <div class="print-card lg:col-span-7 bg-white rounded-2xl p-4 sm:p-6 border border-amber-200/90 shadow-sm flex flex-col justify-between">
           <div>
-            <h3 class="text-lg font-extrabold text-[#5E1914] flex items-center gap-2">
+            <h3 class="text-base sm:text-lg font-extrabold text-[#5E1914] flex items-center gap-2">
               <span>⚖️</span>
               <span>Income vs. Expenses · வரவு செலவு ஒப்பீடு</span>
             </h3>
-            <p class="text-sm text-stone-600 mt-1">Simple visual comparison of total funds collected versus utilized</p>
-            <div id="incomeExpenseBars" class="mt-5 space-y-4"></div>
+            <p class="text-xs sm:text-sm text-stone-600 mt-1">Simple visual comparison of total funds collected versus utilized</p>
+            <div id="incomeExpenseBars" class="mt-4 sm:mt-5 space-y-4"></div>
           </div>
 
-          <div class="mt-6 pt-4 border-t border-stone-200 grid grid-cols-1 sm:grid-cols-2 gap-3" id="fundSplitCards"></div>
+          <div class="mt-5 sm:mt-6 pt-4 border-t border-stone-200 grid grid-cols-1 sm:grid-cols-2 gap-3" id="fundSplitCards"></div>
         </div>
 
-        <div class="print-card lg:col-span-5 bg-white rounded-2xl p-6 border border-amber-200/90 shadow-sm flex flex-col">
-          <h3 class="text-lg font-extrabold text-[#5E1914] flex items-center gap-2">
+        <div class="print-card lg:col-span-5 bg-white rounded-2xl p-4 sm:p-6 border border-amber-200/90 shadow-sm flex flex-col">
+          <h3 class="text-base sm:text-lg font-extrabold text-[#5E1914] flex items-center gap-2">
             <span>🍩</span>
             <span>Expense Distribution · செலவு பிரிவுகள்</span>
           </h3>
-          <p class="text-sm text-stone-600 mt-1">Visual share of each poojai expense category</p>
-          <div id="expenseDonutContainer" class="flex-1 flex flex-col items-center justify-center my-4"></div>
+          <p class="text-xs sm:text-sm text-stone-600 mt-1">Visual share of each poojai expense category</p>
+          <div id="expenseDonutContainer" class="flex-1 flex flex-col items-center justify-center my-3 sm:my-4"></div>
         </div>
       </div>
 
-      <!-- TOP CONTRIBUTORS LEADERBOARD & EXPENSE CATEGORY BARS -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <div class="print-card bg-white rounded-2xl p-6 border border-amber-200/90 shadow-sm">
-          <div class="flex items-center justify-between mb-4">
+      <!-- TOP CONTRIBUTORS LEADERBOARD & EXPENSE CATEGORY BARS (Side-by-side from Tablet upwards) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+        <div class="print-card bg-white rounded-2xl p-4 sm:p-6 border border-amber-200/90 shadow-sm">
+          <div class="flex items-center justify-between mb-3 sm:mb-4">
             <div>
-              <h3 class="text-lg font-extrabold text-[#5E1914] flex items-center gap-2">
+              <h3 class="text-base sm:text-lg font-extrabold text-[#5E1914] flex items-center gap-2">
                 <span>🏆</span>
                 <span>Top Contributors · முக்கிய நன்கொடையாளர்கள்</span>
               </h3>
-              <p class="text-sm text-stone-600">Recognized with gratitude for their devotion</p>
+              <p class="text-xs sm:text-sm text-stone-600">Recognized with gratitude for their devotion</p>
             </div>
           </div>
           <div id="topDonors" class="divide-y divide-stone-100"></div>
         </div>
 
-        <div class="print-card bg-white rounded-2xl p-6 border border-amber-200/90 shadow-sm">
-          <div class="mb-4">
-            <h3 class="text-lg font-extrabold text-[#5E1914] flex items-center gap-2">
+        <div class="print-card bg-white rounded-2xl p-4 sm:p-6 border border-amber-200/90 shadow-sm">
+          <div class="mb-3 sm:mb-4">
+            <h3 class="text-base sm:text-lg font-extrabold text-[#5E1914] flex items-center gap-2">
               <span>🧾</span>
               <span>Expense Breakdown · செலவு விவரம்</span>
             </h3>
-            <p class="text-sm text-stone-600">Category-wise spending progress</p>
+            <p class="text-xs sm:text-sm text-stone-600">Category-wise spending progress</p>
           </div>
           <div id="dashboardCategories" class="space-y-3"></div>
         </div>
       </div>
 
       <!-- SPONSORSHIP BY PURPOSE -->
-      <div class="print-card bg-white rounded-2xl p-6 border border-amber-200/90 shadow-sm">
-        <div class="mb-4">
-          <h3 class="text-lg font-extrabold text-[#5E1914] flex items-center gap-2">
+      <div class="print-card bg-white rounded-2xl p-4 sm:p-6 border border-amber-200/90 shadow-sm">
+        <div class="mb-3 sm:mb-4">
+          <h3 class="text-base sm:text-lg font-extrabold text-[#5E1914] flex items-center gap-2">
             <span>🎯</span>
             <span>Sponsorship by Purpose · உபயம் &amp; பொது நிதி விவரம்</span>
           </h3>
-          <p class="text-sm text-stone-600">Shows contributions assigned to specific poojai purposes alongside General Fund contributions.</p>
+          <p class="text-xs sm:text-sm text-stone-600">Shows contributions assigned to specific poojai purposes alongside General Fund contributions.</p>
         </div>
         <div id="dashboardSponsors" class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3"></div>
       </div>
     </section>
 
     <!-- ==================== 2. CONTRIBUTIONS SECTION ==================== -->
-    <section id="contributions" class="hidden space-y-6">
-      <div id="contributionAdminCard" class="hidden bg-white rounded-2xl p-6 border-2 border-amber-300 shadow-sm no-print">
+    <section id="contributions" class="hidden space-y-5 sm:space-y-6">
+      <div id="contributionAdminCard" class="hidden bg-white rounded-2xl p-4 sm:p-6 border-2 border-amber-300 shadow-sm no-print">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div>
-            <h2 class="text-xl font-black text-[#5E1914]">➕ Record a Contribution · புதிய வரவு பதிவு</h2>
-            <p class="text-sm text-stone-600">Assign to General Fund, one specific purpose, or split across multiple purposes.</p>
+            <h2 class="text-lg sm:text-xl font-black text-[#5E1914]">➕ Record a Contribution · புதிய வரவு பதிவு</h2>
+            <p class="text-xs sm:text-sm text-stone-600">Assign to General Fund, one specific purpose, or split across multiple purposes.</p>
           </div>
           <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold">✍️ Committee Admin Active</span>
         </div>
 
-        <div class="rounded-xl bg-amber-50 border border-amber-200 p-3.5 text-sm text-amber-950 mb-5 flex items-center gap-2.5">
+        <div class="rounded-xl bg-amber-50 border border-amber-200 p-3 sm:p-3.5 text-xs sm:text-sm text-amber-950 mb-4 sm:mb-5 flex items-center gap-2.5">
           <span>💡</span>
           <span>The purpose allocation amounts must add up exactly to the <strong>Total Contribution (₹)</strong>.</span>
         </div>
 
-        <form id="contributionForm" class="space-y-5">
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <form id="contributionForm" class="space-y-4 sm:space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
             <div>
-              <label for="donorName" class="block text-sm font-extrabold text-stone-700 mb-1.5">Contributor Name * (பெயர்)</label>
-              <input id="donorName" required placeholder="Enter full name" class="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border-2 border-stone-300 bg-white text-stone-900 font-medium">
+              <label for="donorName" class="block text-xs sm:text-sm font-extrabold text-stone-700 mb-1.5">Contributor Name * (பெயர்)</label>
+              <input id="donorName" required placeholder="Enter full name" class="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border-2 border-stone-300 bg-white text-stone-900 font-medium text-base">
             </div>
             <div>
-              <label for="donorPhone" class="block text-sm font-extrabold text-stone-700 mb-1.5">Mobile Number (கைபேசி)</label>
-              <input id="donorPhone" placeholder="Optional (e.g. 98765 43210)" class="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border-2 border-stone-300 bg-white text-stone-900 font-medium">
+              <label for="donorPhone" class="block text-xs sm:text-sm font-extrabold text-stone-700 mb-1.5">Mobile Number (கைபேசி)</label>
+              <input id="donorPhone" type="tel" inputmode="tel" placeholder="Optional (e.g. 98765 43210)" class="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border-2 border-stone-300 bg-white text-stone-900 font-medium text-base">
             </div>
             <div>
-              <label for="donationDate" class="block text-sm font-extrabold text-stone-700 mb-1.5">Date * (தேதி)</label>
-              <input id="donationDate" type="date" required class="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border-2 border-stone-300 bg-white text-stone-900 font-medium">
+              <label for="donationDate" class="block text-xs sm:text-sm font-extrabold text-stone-700 mb-1.5">Date * (தேதி)</label>
+              <input id="donationDate" type="date" required class="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border-2 border-stone-300 bg-white text-stone-900 font-medium text-base">
             </div>
             <div>
-              <label for="donationAmount" class="block text-sm font-extrabold text-stone-700 mb-1.5">Total Contribution (₹) * (தொகை)</label>
-              <input id="donationAmount" type="number" min="1" step="0.01" required placeholder="e.g. 5000" class="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border-2 border-stone-300 bg-white text-stone-900 font-bold text-lg">
+              <label for="donationAmount" class="block text-xs sm:text-sm font-extrabold text-stone-700 mb-1.5">Total Contribution (₹) * (தொகை)</label>
+              <input id="donationAmount" type="number" inputmode="decimal" min="1" step="0.01" required placeholder="e.g. 5000" class="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border-2 border-stone-300 bg-white text-stone-900 font-bold text-lg">
             </div>
             <div>
-              <label for="paymentMode" class="block text-sm font-extrabold text-stone-700 mb-1.5">Payment Method (செலுத்தும் முறை)</label>
-              <select id="paymentMode" class="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border-2 border-stone-300 bg-white text-stone-900 font-medium">
+              <label for="paymentMode" class="block text-xs sm:text-sm font-extrabold text-stone-700 mb-1.5">Payment Method (செலுத்தும் முறை)</label>
+              <select id="paymentMode" class="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border-2 border-stone-300 bg-white text-stone-900 font-medium text-base">
                 <option>Cash</option>
                 <option>GPay</option>
                 <option>PhonePe</option>
@@ -354,18 +372,18 @@
               </select>
             </div>
             <div>
-              <label for="donationNote" class="block text-sm font-extrabold text-stone-700 mb-1.5">Note / Reference (குறிப்பு)</label>
-              <input id="donationNote" placeholder="Optional details or Gothram/Nakshatram" class="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border-2 border-stone-300 bg-white text-stone-900 font-medium">
+              <label for="donationNote" class="block text-xs sm:text-sm font-extrabold text-stone-700 mb-1.5">Note / Reference (குறிப்பு)</label>
+              <input id="donationNote" placeholder="Optional details or Gothram/Nakshatram" class="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border-2 border-stone-300 bg-white text-stone-900 font-medium text-base">
             </div>
           </div>
 
-          <div class="rounded-2xl bg-stone-50 border border-stone-200 p-4 sm:p-5">
+          <div class="rounded-2xl bg-stone-50 border border-stone-200 p-3.5 sm:p-5">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 class="text-base font-extrabold text-[#5E1914]">🎯 Allocate Purpose · உபய பிரிவு</h3>
-              <span id="allocationTotal" class="text-sm sm:text-base font-extrabold px-3 py-1 rounded-lg bg-rose-100 text-rose-900 border border-rose-300">Allocated: ₹0 / ₹0</span>
+              <h3 class="text-sm sm:text-base font-extrabold text-[#5E1914]">🎯 Allocate Purpose · உபய பிரிவு</h3>
+              <span id="allocationTotal" class="text-xs sm:text-base font-extrabold px-3 py-1 rounded-lg bg-rose-100 text-rose-900 border border-rose-300">Allocated: ₹0 / ₹0</span>
             </div>
             <div id="allocations" class="space-y-3"></div>
-            <div class="mt-3 flex flex-wrap items-center gap-3">
+            <div class="mt-3 grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3">
               <button type="button" onclick="addAllocation()" class="min-h-[44px] px-4 py-2 rounded-xl bg-white hover:bg-amber-50 text-[#5E1914] font-extrabold text-sm border-2 border-amber-300 transition">
                 ＋ Add Another Purpose
               </button>
@@ -375,84 +393,89 @@
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center gap-3 pt-1">
-            <button type="submit" class="min-h-[50px] px-6 py-3 rounded-xl bg-gradient-to-r from-[#D95D14] to-[#B4460B] hover:brightness-105 text-white font-extrabold text-base shadow-md transition">
+          <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
+            <button type="submit" class="min-h-[50px] px-6 py-3 rounded-xl bg-gradient-to-r from-[#D95D14] to-[#B4460B] hover:brightness-105 text-white font-extrabold text-sm sm:text-base shadow-md transition">
               ✅ Save Contribution &amp; Open Receipt
             </button>
-            <button type="button" onclick="resetContributionForm()" class="min-h-[50px] px-5 py-3 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-800 font-bold text-base transition">
+            <button type="button" onclick="resetContributionForm()" class="min-h-[48px] sm:min-h-[50px] px-5 py-3 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-800 font-bold text-sm sm:text-base transition">
               Clear Form
             </button>
           </div>
         </form>
       </div>
 
-      <div class="print-card bg-white rounded-2xl p-6 border border-amber-200/90 shadow-sm">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
+      <!-- REGISTER CARD: Mobile Card List (< md) + Tablet/Desktop Table (>= md) -->
+      <div class="print-card bg-white rounded-2xl p-4 sm:p-6 border border-amber-200/90 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4 mb-4 sm:mb-5">
           <div>
-            <h3 class="text-xl font-black text-[#5E1914]">📜 Contribution Register · வரவு பதிவேடு</h3>
-            <p class="text-sm text-stone-600">Search by devotee name, receipt number, or filter by purpose</p>
+            <h3 class="text-lg sm:text-xl font-black text-[#5E1914]">📜 Contribution Register · வரவு பதிவேடு</h3>
+            <p class="text-xs sm:text-sm text-stone-600">Search by devotee name, receipt number, or filter by purpose</p>
           </div>
-          <div class="flex flex-wrap items-center gap-2.5 no-print">
-            <input id="contribSearch" type="search" oninput="render()" placeholder="🔍 Search name or receipt..." class="min-h-[44px] px-3.5 py-2 rounded-xl border border-stone-300 text-sm font-medium w-full sm:w-56">
-            <select id="contribPurposeFilter" onchange="render()" class="min-h-[44px] px-3.5 py-2 rounded-xl border border-stone-300 text-sm font-medium w-full sm:w-48"></select>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:flex items-center gap-2.5 no-print">
+            <input id="contribSearch" type="search" oninput="render()" placeholder="🔍 Search name or receipt..." class="min-h-[44px] px-3.5 py-2 rounded-xl border border-stone-300 text-sm font-medium w-full lg:w-56">
+            <select id="contribPurposeFilter" onchange="render()" class="min-h-[44px] px-3.5 py-2 rounded-xl border border-stone-300 text-sm font-medium w-full lg:w-48"></select>
           </div>
         </div>
 
-        <div class="overflow-x-auto rounded-xl border border-stone-200">
-          <table class="w-full text-left border-collapse min-w-[720px]">
+        <!-- Mobile Card View (Zero Horizontal Scroll on Phones) -->
+        <div id="contributionMobileCards" class="md:hidden space-y-3 no-print"></div>
+
+        <!-- Tablet & Desktop Table View (Always shown on Print) -->
+        <div class="hidden md:block print:block overflow-x-auto rounded-xl border border-stone-200">
+          <table class="w-full text-left border-collapse">
             <thead>
               <tr class="bg-amber-50/90 border-b border-amber-200 text-xs font-extrabold uppercase tracking-wider text-stone-700">
-                <th class="py-3.5 px-4">Receipt</th>
-                <th class="py-3.5 px-4">Contributor</th>
-                <th class="py-3.5 px-4">Date</th>
-                <th class="py-3.5 px-4">Amount</th>
-                <th class="py-3.5 px-4">Purpose Allocation</th>
-                <th class="py-3.5 px-4">Payment</th>
-                <th class="py-3.5 px-4 text-right no-print">Actions</th>
+                <th class="py-3.5 px-3 lg:px-4">Receipt</th>
+                <th class="py-3.5 px-3 lg:px-4">Contributor</th>
+                <th class="py-3.5 px-3 lg:px-4">Date</th>
+                <th class="py-3.5 px-3 lg:px-4">Amount</th>
+                <th class="py-3.5 px-3 lg:px-4">Purpose Allocation</th>
+                <th class="py-3.5 px-3 lg:px-4">Payment</th>
+                <th class="py-3.5 px-3 lg:px-4 text-right no-print">Actions</th>
               </tr>
             </thead>
-            <tbody id="contributionRows" class="divide-y divide-stone-100 text-sm sm:text-base"></tbody>
+            <tbody id="contributionRows" class="divide-y divide-stone-100 text-sm lg:text-base"></tbody>
           </table>
         </div>
       </div>
     </section>
 
     <!-- ==================== 3. EXPENSES SECTION ==================== -->
-    <section id="expenses" class="hidden space-y-6">
-      <div id="expenseAdminCard" class="hidden bg-white rounded-2xl p-6 border-2 border-amber-300 shadow-sm no-print">
+    <section id="expenses" class="hidden space-y-5 sm:space-y-6">
+      <div id="expenseAdminCard" class="hidden bg-white rounded-2xl p-4 sm:p-6 border-2 border-amber-300 shadow-sm no-print">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div>
-            <h2 class="text-xl font-black text-[#5E1914]">🧾 Record Poojai Expense · புதிய செலவு பதிவு</h2>
-            <p class="text-sm text-stone-600">Record temple poojai expenses with vendor and bill details</p>
+            <h2 class="text-lg sm:text-xl font-black text-[#5E1914]">🧾 Record Poojai Expense · புதிய செலவு பதிவு</h2>
+            <p class="text-xs sm:text-sm text-stone-600">Record temple poojai expenses with vendor and bill details</p>
           </div>
           <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold">✍️ Committee Admin Active</span>
         </div>
 
         <form id="expenseForm" class="space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
             <div>
-              <label for="expenseItem" class="block text-sm font-extrabold text-stone-700 mb-1.5">Expense Description * (விவரம்)</label>
-              <input id="expenseItem" required placeholder="e.g. Jasmine &amp; Lotus Garlands" class="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border-2 border-stone-300 bg-white text-stone-900 font-medium">
+              <label for="expenseItem" class="block text-xs sm:text-sm font-extrabold text-stone-700 mb-1.5">Expense Description * (விவரம்)</label>
+              <input id="expenseItem" required placeholder="e.g. Jasmine &amp; Lotus Garlands" class="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border-2 border-stone-300 bg-white text-stone-900 font-medium text-base">
             </div>
             <div>
-              <label for="expenseVendor" class="block text-sm font-extrabold text-stone-700 mb-1.5">Shop / Paid To (கடை / நபர்)</label>
-              <input id="expenseVendor" placeholder="Vendor or person name" class="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border-2 border-stone-300 bg-white text-stone-900 font-medium">
+              <label for="expenseVendor" class="block text-xs sm:text-sm font-extrabold text-stone-700 mb-1.5">Shop / Paid To (கடை / நபர்)</label>
+              <input id="expenseVendor" placeholder="Vendor or person name" class="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border-2 border-stone-300 bg-white text-stone-900 font-medium text-base">
             </div>
             <div>
-              <label for="expenseAmount" class="block text-sm font-extrabold text-stone-700 mb-1.5">Amount (₹) * (தொகை)</label>
-              <input id="expenseAmount" type="number" min="1" step="0.01" required placeholder="e.g. 2500" class="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border-2 border-stone-300 bg-white text-stone-900 font-bold text-lg">
+              <label for="expenseAmount" class="block text-xs sm:text-sm font-extrabold text-stone-700 mb-1.5">Amount (₹) * (தொகை)</label>
+              <input id="expenseAmount" type="number" inputmode="decimal" min="1" step="0.01" required placeholder="e.g. 2500" class="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border-2 border-stone-300 bg-white text-stone-900 font-bold text-lg">
             </div>
             <div>
-              <label for="expenseDate" class="block text-sm font-extrabold text-stone-700 mb-1.5">Date * (தேதி)</label>
-              <input id="expenseDate" type="date" required class="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border-2 border-stone-300 bg-white text-stone-900 font-medium">
+              <label for="expenseDate" class="block text-xs sm:text-sm font-extrabold text-stone-700 mb-1.5">Date * (தேதி)</label>
+              <input id="expenseDate" type="date" required class="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border-2 border-stone-300 bg-white text-stone-900 font-medium text-base">
             </div>
             <div>
-              <label for="expenseCategory" class="block text-sm font-extrabold text-stone-700 mb-1.5">Category * (பிரிவு)</label>
-              <select id="expenseCategory" class="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border-2 border-stone-300 bg-white text-stone-900 font-medium"></select>
+              <label for="expenseCategory" class="block text-xs sm:text-sm font-extrabold text-stone-700 mb-1.5">Category * (பிரிவு)</label>
+              <select id="expenseCategory" class="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border-2 border-stone-300 bg-white text-stone-900 font-medium text-base"></select>
             </div>
             <div>
-              <label for="expensePayment" class="block text-sm font-extrabold text-stone-700 mb-1.5">Paid By (செலுத்திய முறை)</label>
-              <select id="expensePayment" class="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border-2 border-stone-300 bg-white text-stone-900 font-medium">
+              <label for="expensePayment" class="block text-xs sm:text-sm font-extrabold text-stone-700 mb-1.5">Paid By (செலுத்திய முறை)</label>
+              <select id="expensePayment" class="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border-2 border-stone-300 bg-white text-stone-900 font-medium text-base">
                 <option>Cash</option>
                 <option>GPay</option>
                 <option>PhonePe</option>
@@ -462,95 +485,100 @@
               </select>
             </div>
             <div class="sm:col-span-2 lg:col-span-3">
-              <label for="expenseNote" class="block text-sm font-extrabold text-stone-700 mb-1.5">Notes / Bill Reference (பில் எண் / குறிப்பு)</label>
-              <input id="expenseNote" placeholder="Optional bill number or remarks" class="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border-2 border-stone-300 bg-white text-stone-900 font-medium">
+              <label for="expenseNote" class="block text-xs sm:text-sm font-extrabold text-stone-700 mb-1.5">Notes / Bill Reference (பில் எண் / குறிப்பு)</label>
+              <input id="expenseNote" placeholder="Optional bill number or remarks" class="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border-2 border-stone-300 bg-white text-stone-900 font-medium text-base">
             </div>
           </div>
 
           <div class="pt-1">
-            <button type="submit" class="min-h-[50px] px-6 py-3 rounded-xl bg-gradient-to-r from-[#5E1914] to-[#8A2C17] hover:brightness-110 text-white font-extrabold text-base shadow-md transition">
+            <button type="submit" class="w-full sm:w-auto min-h-[50px] px-6 py-3 rounded-xl bg-gradient-to-r from-[#5E1914] to-[#8A2C17] hover:brightness-110 text-white font-extrabold text-sm sm:text-base shadow-md transition">
               ＋ Save Expense Entry
             </button>
           </div>
         </form>
       </div>
 
-      <div class="print-card bg-white rounded-2xl p-6 border border-amber-200/90 shadow-sm">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
+      <!-- EXPENSE REGISTER: Mobile Card View (< md) + Tablet/Desktop Table (>= md) -->
+      <div class="print-card bg-white rounded-2xl p-4 sm:p-6 border border-amber-200/90 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4 mb-4 sm:mb-5">
           <div>
-            <h3 class="text-xl font-black text-[#5E1914]">📋 Expense Register · செலவு பதிவேடு</h3>
-            <p class="text-sm text-stone-600">Complete transparent log of all poojai expenditures</p>
+            <h3 class="text-lg sm:text-xl font-black text-[#5E1914]">📋 Expense Register · செலவு பதிவேடு</h3>
+            <p class="text-xs sm:text-sm text-stone-600">Complete transparent log of all poojai expenditures</p>
           </div>
-          <div class="flex flex-wrap items-center gap-2.5 no-print">
-            <input id="expenseSearch" type="search" oninput="render()" placeholder="🔍 Search item or vendor..." class="min-h-[44px] px-3.5 py-2 rounded-xl border border-stone-300 text-sm font-medium w-full sm:w-56">
-            <select id="expenseCategoryFilter" onchange="render()" class="min-h-[44px] px-3.5 py-2 rounded-xl border border-stone-300 text-sm font-medium w-full sm:w-48"></select>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:flex items-center gap-2.5 no-print">
+            <input id="expenseSearch" type="search" oninput="render()" placeholder="🔍 Search item or vendor..." class="min-h-[44px] px-3.5 py-2 rounded-xl border border-stone-300 text-sm font-medium w-full lg:w-56">
+            <select id="expenseCategoryFilter" onchange="render()" class="min-h-[44px] px-3.5 py-2 rounded-xl border border-stone-300 text-sm font-medium w-full lg:w-48"></select>
           </div>
         </div>
 
-        <div class="overflow-x-auto rounded-xl border border-stone-200">
-          <table class="w-full text-left border-collapse min-w-[680px]">
+        <!-- Mobile Card List (Zero Horizontal Scroll) -->
+        <div id="expenseMobileCards" class="md:hidden space-y-3 no-print"></div>
+
+        <!-- Tablet & Desktop Table View -->
+        <div class="hidden md:block print:block overflow-x-auto rounded-xl border border-stone-200">
+          <table class="w-full text-left border-collapse">
             <thead>
               <tr class="bg-rose-50/80 border-b border-rose-200 text-xs font-extrabold uppercase tracking-wider text-stone-700">
-                <th class="py-3.5 px-4">Date</th>
-                <th class="py-3.5 px-4">Description</th>
-                <th class="py-3.5 px-4">Vendor / Shop</th>
-                <th class="py-3.5 px-4">Category</th>
-                <th class="py-3.5 px-4">Amount</th>
-                <th class="py-3.5 px-4 text-right no-print">Actions</th>
+                <th class="py-3.5 px-3 lg:px-4">Date</th>
+                <th class="py-3.5 px-3 lg:px-4">Description</th>
+                <th class="py-3.5 px-3 lg:px-4">Vendor / Shop</th>
+                <th class="py-3.5 px-3 lg:px-4">Category</th>
+                <th class="py-3.5 px-3 lg:px-4">Amount</th>
+                <th class="py-3.5 px-3 lg:px-4 text-right no-print">Actions</th>
               </tr>
             </thead>
-            <tbody id="expenseRows" class="divide-y divide-stone-100 text-sm sm:text-base"></tbody>
+            <tbody id="expenseRows" class="divide-y divide-stone-100 text-sm lg:text-base"></tbody>
           </table>
         </div>
       </div>
     </section>
 
     <!-- ==================== 4. DETAILED REPORTS SECTION ==================== -->
-    <section id="reports" class="hidden space-y-6">
-      <div class="flex flex-wrap items-center justify-between gap-3">
+    <section id="reports" class="hidden space-y-5 sm:space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 class="text-xl sm:text-2xl font-black text-[#5E1914]">📈 Detailed Financial Reports · விரிவான கணக்கு அறிக்கை</h2>
-          <p class="text-sm text-stone-600">Audit-ready breakdowns for committee review and public notice board</p>
+          <h2 class="text-lg sm:text-2xl font-black text-[#5E1914]">📈 Detailed Financial Reports · விரிவான கணக்கு அறிக்கை</h2>
+          <p class="text-xs sm:text-sm text-stone-600">Audit-ready breakdowns for committee review and public notice board</p>
         </div>
-        <div class="flex flex-wrap gap-2.5 no-print">
-          <button type="button" onclick="downloadCSV('contributions')" class="min-h-[46px] px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-sm transition">
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 sm:gap-2.5 no-print">
+          <button type="button" onclick="downloadCSV('contributions')" class="min-h-[44px] sm:min-h-[46px] px-3.5 sm:px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm shadow-sm transition">
             📥 Contributions CSV
           </button>
-          <button type="button" onclick="downloadCSV('expenses')" class="min-h-[46px] px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-sm transition">
+          <button type="button" onclick="downloadCSV('expenses')" class="min-h-[44px] sm:min-h-[46px] px-3.5 sm:px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm shadow-sm transition">
             📥 Expenses CSV
           </button>
-          <button type="button" onclick="window.print()" class="min-h-[46px] px-4 py-2.5 rounded-xl bg-[#5E1914] hover:bg-[#7C2618] text-white font-bold text-sm shadow-sm transition">
+          <button type="button" onclick="window.print()" class="col-span-2 sm:col-span-1 min-h-[44px] sm:min-h-[46px] px-4 py-2 rounded-xl bg-[#5E1914] hover:bg-[#7C2618] text-white font-bold text-xs sm:text-sm shadow-sm transition">
             🖨️ Print Full Report
           </button>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <div class="print-card bg-white rounded-2xl p-6 border border-amber-200/90 shadow-sm">
-          <h3 class="text-lg font-extrabold text-[#5E1914] mb-3">🏆 All Contributors · Share of Total Collection</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+        <div class="print-card bg-white rounded-2xl p-4 sm:p-6 border border-amber-200/90 shadow-sm">
+          <h3 class="text-base sm:text-lg font-extrabold text-[#5E1914] mb-3">🏆 All Contributors · Share of Total Collection</h3>
           <div id="donorReport" class="divide-y divide-stone-100"></div>
         </div>
 
-        <div class="print-card bg-white rounded-2xl p-6 border border-amber-200/90 shadow-sm">
-          <h3 class="text-lg font-extrabold text-[#5E1914] mb-3">🎯 Category-wise Sponsorship</h3>
+        <div class="print-card bg-white rounded-2xl p-4 sm:p-6 border border-amber-200/90 shadow-sm">
+          <h3 class="text-base sm:text-lg font-extrabold text-[#5E1914] mb-3">🎯 Category-wise Sponsorship</h3>
           <div id="sponsorReport" class="space-y-3"></div>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <div class="print-card bg-white rounded-2xl p-6 border border-amber-200/90 shadow-sm">
-          <h3 class="text-lg font-extrabold text-[#5E1914] mb-3">🧾 Expense Analysis by Category</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+        <div class="print-card bg-white rounded-2xl p-4 sm:p-6 border border-amber-200/90 shadow-sm">
+          <h3 class="text-base sm:text-lg font-extrabold text-[#5E1914] mb-3">🧾 Expense Analysis by Category</h3>
           <div id="expenseReport" class="space-y-3"></div>
         </div>
 
-        <div class="print-card bg-white rounded-2xl p-6 border border-amber-200/90 shadow-sm space-y-5">
+        <div class="print-card bg-white rounded-2xl p-4 sm:p-6 border border-amber-200/90 shadow-sm space-y-5">
           <div>
-            <h3 class="text-lg font-extrabold text-[#5E1914] mb-3">🏛️ General Fund vs Specific Ubayam</h3>
-            <div id="generalReport" class="space-y-2.5 text-base"></div>
+            <h3 class="text-base sm:text-lg font-extrabold text-[#5E1914] mb-3">🏛️ General Fund vs Specific Ubayam</h3>
+            <div id="generalReport" class="space-y-2.5 text-sm sm:text-base"></div>
           </div>
           <div class="pt-4 border-t border-stone-200">
-            <h3 class="text-lg font-extrabold text-[#5E1914] mb-3">📑 Final Audit Statement</h3>
-            <div id="financialSummary" class="space-y-2 text-base"></div>
+            <h3 class="text-base sm:text-lg font-extrabold text-[#5E1914] mb-3">📑 Final Audit Statement</h3>
+            <div id="financialSummary" class="space-y-2 text-sm sm:text-base"></div>
           </div>
         </div>
       </div>
@@ -558,9 +586,33 @@
 
   </main>
 
+  <!-- MOBILE FIXED BOTTOM NAVIGATION BAR (Thumb-Friendly App Navigation on Phones < md) -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-amber-200 shadow-[0_-4px_14px_rgba(0,0,0,0.08)] safe-pb no-print" aria-label="Mobile Bottom Navigation">
+    <div class="grid grid-cols-4 gap-1 px-1.5 pt-1.5">
+      <button type="button" data-tab="dashboard" class="mobile-tab-btn active flex flex-col items-center justify-center py-1.5 rounded-xl bg-[#5E1914] text-white transition">
+        <span class="text-lg leading-none">📊</span>
+        <span class="text-[11px] font-extrabold mt-1">Dashboard</span>
+      </button>
+      <button type="button" data-tab="contributions" class="mobile-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-stone-700 hover:bg-amber-50 transition relative">
+        <span class="text-lg leading-none">🙏</span>
+        <span class="text-[11px] font-extrabold mt-1">வரவு</span>
+        <span id="mobileCountContrib" class="absolute top-1 right-2.5 px-1.5 py-0.2 text-[10px] rounded-full bg-emerald-100 text-emerald-900 font-black">0</span>
+      </button>
+      <button type="button" data-tab="expenses" class="mobile-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-stone-700 hover:bg-amber-50 transition relative">
+        <span class="text-lg leading-none">🧾</span>
+        <span class="text-[11px] font-extrabold mt-1">செலவு</span>
+        <span id="mobileCountExpense" class="absolute top-1 right-2.5 px-1.5 py-0.2 text-[10px] rounded-full bg-rose-100 text-rose-900 font-black">0</span>
+      </button>
+      <button type="button" data-tab="reports" class="mobile-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-stone-700 hover:bg-amber-50 transition">
+        <span class="text-lg leading-none">📈</span>
+        <span class="text-[11px] font-extrabold mt-1">Reports</span>
+      </button>
+    </div>
+  </nav>
+
   <!-- FOOTER -->
   <footer class="bg-[#3E100C] text-amber-100/90 py-6 px-4 text-center mt-10">
-    <p class="font-bold text-base">🙏 ஸ்ரீ ஓம் சக்தி விநாயகர் கோவில் பூஜை 2026 · Om Sakthi Vinayagar Temple 2026 🙏</p>
+    <p class="font-bold text-sm sm:text-base">🙏 ஸ்ரீ ஓம் சக்தி விநாயகர் கோவில் பூஜை 2026 · Om Sakthi Vinayagar Temple 2026 🙏</p>
     <p class="text-xs sm:text-sm text-amber-200/75 mt-1">
       Accounts maintained with transparency and devotion · Hosted on GitHub Pages with 4-Admin Security
     </p>
@@ -568,21 +620,21 @@
 
   <!-- ==================== MODAL 1: CUSTOM NOTIFICATION / CONFIRM DIALOG ==================== -->
   <div id="dialogModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border-2 border-amber-300 space-y-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border-2 border-amber-300 space-y-4">
       <div class="flex items-center gap-3">
         <span id="dialogIcon" class="text-3xl">ℹ️</span>
-        <h3 id="dialogTitle" class="text-xl font-black text-[#5E1914]">Notice</h3>
+        <h3 id="dialogTitle" class="text-lg sm:text-xl font-black text-[#5E1914]">Notice</h3>
       </div>
-      <p id="dialogMessage" class="text-base text-stone-700 leading-relaxed"></p>
+      <p id="dialogMessage" class="text-sm sm:text-base text-stone-700 leading-relaxed"></p>
       <div id="dialogActions" class="flex justify-end gap-2.5 pt-2"></div>
     </div>
   </div>
 
   <!-- ==================== MODAL 2: OFFICIAL TEMPLE RECEIPT PREVIEW ==================== -->
-  <div id="receiptModal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto no-print">
-    <div class="bg-white rounded-2xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border-2 border-[#D95D14] my-auto">
+  <div id="receiptModal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto no-print">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-4 sm:p-8 shadow-2xl border-2 border-[#D95D14] my-auto">
       <div id="receiptModalContent"></div>
-      <div class="flex flex-wrap items-center justify-end gap-3 mt-6 pt-4 border-t border-stone-200">
+      <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center justify-end gap-2.5 sm:gap-3 mt-5 sm:mt-6 pt-4 border-t border-stone-200">
         <button type="button" onclick="printReceiptWindow()" class="min-h-[46px] px-5 py-2.5 rounded-xl bg-[#5E1914] hover:bg-[#7C2618] text-white font-extrabold text-sm shadow transition">
           🖨️ Print / Save PDF Receipt
         </button>
@@ -594,21 +646,21 @@
   </div>
 
   <!-- ==================== MODAL 3: 4-ADMIN LOGIN MODAL ==================== -->
-  <div id="authModal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto no-print">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl border-2 border-amber-400 space-y-5">
+  <div id="authModal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto no-print">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-7 shadow-2xl border-2 border-amber-400 space-y-4 sm:space-y-5 my-auto">
       <div class="flex items-start justify-between gap-2">
         <div>
-          <h3 class="text-xl font-black text-[#5E1914]">🔐 Committee Admin Login</h3>
-          <p class="text-sm text-stone-600 mt-0.5">Restricted to the 4 authorized temple committee members</p>
+          <h3 class="text-lg sm:text-xl font-black text-[#5E1914]">🔐 Committee Admin Login</h3>
+          <p class="text-xs sm:text-sm text-stone-600 mt-0.5">Restricted to the 4 authorized temple committee members</p>
         </div>
-        <button type="button" onclick="closeModal('authModal')" class="w-9 h-9 rounded-lg bg-stone-100 hover:bg-stone-200 font-bold text-stone-700">✕</button>
+        <button type="button" onclick="closeModal('authModal')" class="w-9 h-9 rounded-lg bg-stone-100 hover:bg-stone-200 font-bold text-stone-700 shrink-0">✕</button>
       </div>
 
       <div id="loggedInAdminPanel" class="hidden space-y-4">
         <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-950">
           <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">Signed In Account</p>
-          <p id="loggedInEmail" class="text-base font-black mt-1 break-all"></p>
-          <p id="loggedInRoleDesc" class="text-sm mt-1"></p>
+          <p id="loggedInEmail" class="text-sm sm:text-base font-black mt-1 break-all"></p>
+          <p id="loggedInRoleDesc" class="text-xs sm:text-sm mt-1"></p>
         </div>
         <div class="flex flex-wrap gap-2.5 justify-end">
           <button type="button" onclick="adminSignOut()" class="min-h-[46px] px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-sm">
@@ -636,11 +688,11 @@
           <form id="emailLoginForm" onsubmit="signInWithEmailAdmin(event)" class="space-y-3">
             <div>
               <label for="adminEmailInput" class="block text-sm font-bold text-stone-700 mb-1">Admin Email</label>
-              <input id="adminEmailInput" type="email" required placeholder="nijanece@gmail.com" class="w-full min-h-[46px] px-3.5 py-2 rounded-xl border border-stone-300 text-sm">
+              <input id="adminEmailInput" type="email" required placeholder="nijanece@gmail.com" class="w-full min-h-[46px] px-3.5 py-2 rounded-xl border border-stone-300 text-base">
             </div>
             <div>
               <label for="adminPassInput" class="block text-sm font-bold text-stone-700 mb-1">Password</label>
-              <input id="adminPassInput" type="password" required placeholder="••••••••" class="w-full min-h-[46px] px-3.5 py-2 rounded-xl border border-stone-300 text-sm">
+              <input id="adminPassInput" type="password" required placeholder="••••••••" class="w-full min-h-[46px] px-3.5 py-2 rounded-xl border border-stone-300 text-base">
             </div>
             <button type="submit" class="w-full min-h-[48px] px-4 py-2.5 rounded-xl bg-[#5E1914] hover:bg-[#7C2618] text-white font-extrabold text-sm shadow transition">
               Sign In as Committee Admin
@@ -657,26 +709,26 @@
   </div>
 
   <!-- ==================== MODAL 4: FIRESTORE RULES & STATUS VIEWER ==================== -->
-  <div id="setupModal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto no-print">
-    <div class="bg-white rounded-2xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl border-2 border-[#D95D14] my-auto space-y-5 max-h-[92vh] overflow-y-auto">
+  <div id="setupModal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto no-print">
+    <div class="bg-white rounded-2xl max-w-3xl w-full p-5 sm:p-8 shadow-2xl border-2 border-[#D95D14] my-auto space-y-4 sm:space-y-5 max-h-[90vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-3">
         <div>
           <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold uppercase">Connected to om-sakthi-vinayagar-temple</span>
-          <h3 class="text-xl sm:text-2xl font-black text-[#5E1914] mt-1">☁️ Cloud Sync &amp; 4-Admin Security Rules</h3>
-          <p class="text-sm text-stone-600">Your Firebase config and 4 committee admin emails are pre-configured in this file.</p>
+          <h3 class="text-lg sm:text-2xl font-black text-[#5E1914] mt-1">☁️ Cloud Sync &amp; 4-Admin Security Rules</h3>
+          <p class="text-xs sm:text-sm text-stone-600">Your Firebase config and 4 committee admin emails are pre-configured in this file.</p>
         </div>
-        <button type="button" onclick="closeModal('setupModal')" class="w-10 h-10 rounded-xl bg-stone-100 hover:bg-stone-200 font-bold text-stone-700 shrink-0">✕</button>
+        <button type="button" onclick="closeModal('setupModal')" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-stone-100 hover:bg-stone-200 font-bold text-stone-700 shrink-0">✕</button>
       </div>
 
-      <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-4 text-sm text-emerald-950 space-y-1">
+      <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3.5 sm:p-4 text-xs sm:text-sm text-emerald-950 space-y-1">
         <p class="font-extrabold">✅ Active 4 Committee Admins:</p>
-        <p class="font-mono text-xs sm:text-sm">nijanece@gmail.com · leovenkat10@gmail.com · ganabhavani18@gmail.com · udhaya.luv@gmail.com</p>
+        <p class="font-mono text-xs break-all">nijanece@gmail.com · leovenkat10@gmail.com · ganabhavani18@gmail.com · udhaya.luv@gmail.com</p>
       </div>
 
-      <div class="rounded-xl bg-stone-900 text-stone-100 p-4 space-y-2">
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Copy-Paste into Firebase → Firestore → Rules (Server-Side Protection)</span>
-          <button type="button" onclick="copyFirestoreRules()" class="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 font-extrabold text-xs">
+      <div class="rounded-xl bg-stone-900 text-stone-100 p-3.5 sm:p-4 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Firestore Security Rules</span>
+          <button type="button" onclick="copyFirestoreRules()" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 font-extrabold text-xs">
             📋 Copy Rules
           </button>
         </div>
@@ -814,28 +866,32 @@ service cloud.firestore {
       const connText = $('connectionText');
       const roleBadge = $('roleBadge');
       const adminAuthLabel = $('adminAuthLabel');
+      const adminAuthLabelMobile = $('adminAuthLabelMobile');
 
       if (isCloudConnected) {
-        connDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
-        connText.textContent = 'Live Cloud Synced';
-        connBadge.className = 'inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-emerald-950/90 text-emerald-200 border border-emerald-500/40';
+        connDot.className = 'w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-emerald-400';
+        connText.textContent = 'Live Synced';
+        connBadge.className = 'inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs md:text-sm font-bold bg-emerald-950/90 text-emerald-200 border border-emerald-500/40 shrink-0';
       } else {
-        connDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse';
-        connText.textContent = 'Connecting Cloud...';
+        connDot.className = 'w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-amber-400 animate-pulse';
+        connText.textContent = 'Connecting...';
       }
 
       if (editable) {
-        roleBadge.innerHTML = `✍️ Committee Admin (${esc(currentUser.email)})`;
-        roleBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-emerald-600 text-white border border-emerald-300';
+        roleBadge.innerHTML = `✍️ Admin (${esc(currentUser.email)})`;
+        roleBadge.className = 'inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs md:text-sm font-bold bg-emerald-600 text-white border border-emerald-300 truncate max-w-[175px] sm:max-w-xs md:max-w-none';
         adminAuthLabel.textContent = 'Admin Account';
+        adminAuthLabelMobile.textContent = 'Account';
       } else if (currentUser) {
-        roleBadge.innerHTML = `🚫 Non-Admin (${esc(currentUser.email)} · Read-Only)`;
-        roleBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-rose-900 text-rose-100 border border-rose-400';
+        roleBadge.innerHTML = `🚫 Read-Only (${esc(currentUser.email)})`;
+        roleBadge.className = 'inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs md:text-sm font-bold bg-rose-900 text-rose-100 border border-rose-400 truncate max-w-[175px] sm:max-w-xs md:max-w-none';
         adminAuthLabel.textContent = 'Switch Account';
+        adminAuthLabelMobile.textContent = 'Switch';
       } else {
-        roleBadge.innerHTML = '👁️ Public View (Read-Only / பார்வையாளர்)';
-        roleBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-emerald-950/80 text-emerald-200 border border-emerald-500/40';
-        adminAuthLabel.textContent = 'Admin Login (Committee)';
+        roleBadge.innerHTML = '👁️ Public View (Read-Only)';
+        roleBadge.className = 'inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs md:text-sm font-bold bg-emerald-950/80 text-emerald-200 border border-emerald-500/40 truncate max-w-[175px] sm:max-w-xs md:max-w-none';
+        adminAuthLabel.textContent = 'Admin Login';
+        adminAuthLabelMobile.textContent = 'Admin';
       }
 
       $('contributionAdminCard').classList.toggle('hidden', !editable);
@@ -848,13 +904,13 @@ service cloud.firestore {
       const bannerBtn = $('bannerLoginBtn');
 
       if (editable) {
-        banner.className = 'rounded-2xl bg-emerald-50 border-2 border-emerald-300 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm';
+        banner.className = 'rounded-2xl bg-emerald-50 border-2 border-emerald-300 p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm';
         noticeTitle.textContent = `Committee Admin Access Active · Welcome, ${currentUser.email}`;
         noticeDesc.textContent = 'You are authorized to record contributions, add expenses, issue official receipts, and manage temple accounts.';
         bannerBtn.textContent = '🚪 Sign Out';
         bannerBtn.onclick = adminSignOut;
       } else {
-        banner.className = 'rounded-2xl bg-amber-50 border-2 border-amber-300/80 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm';
+        banner.className = 'rounded-2xl bg-amber-50 border-2 border-amber-300/80 p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm';
         noticeTitle.textContent = currentUser
           ? `Read-Only View (${currentUser.email} is not in the 4-Admin list)`
           : 'Public Transparency Mode · அனைவரும் பார்க்கலாம் (Read-Only)';
@@ -876,7 +932,7 @@ service cloud.firestore {
       }
 
       $('whitelistedEmailsDisplay').innerHTML = whitelist
-        .map((em, idx) => `<li>${idx + 1}. <span class="font-mono">${esc(em)}</span></li>`)
+        .map((em, idx) => `<li>${idx + 1}. <span class="font-mono break-all">${esc(em)}</span></li>`)
         .join('');
     }
 
@@ -1110,16 +1166,31 @@ service cloud.firestore {
       $('elderToggleLabel').textContent = 'Normal Text';
     }
 
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach(b => {
-          b.className = 'tab-btn min-h-[48px] px-4 sm:px-5 py-2.5 rounded-xl font-extrabold text-sm sm:text-base whitespace-nowrap transition flex items-center gap-2 bg-amber-50/80 text-stone-700 hover:bg-amber-100 border border-amber-200/70';
-        });
-        btn.className = 'tab-btn active min-h-[48px] px-4 sm:px-5 py-2.5 rounded-xl font-extrabold text-sm sm:text-base whitespace-nowrap transition flex items-center gap-2 bg-[#5E1914] text-white shadow-sm';
-        ['dashboard', 'contributions', 'expenses', 'reports'].forEach(secId => {
-          $(secId).classList.toggle('hidden', secId !== btn.dataset.tab);
-        });
+    /* Unified Tab Switcher syncing both Desktop/Tablet Top Tabs and Mobile Bottom Tabs */
+    function switchTab(targetTab) {
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        const isActive = b.dataset.tab === targetTab;
+        b.className = isActive
+          ? 'tab-btn active min-h-[48px] px-4 py-2.5 rounded-xl font-extrabold text-sm lg:text-base transition flex items-center justify-center gap-2 bg-[#5E1914] text-white shadow-sm'
+          : 'tab-btn min-h-[48px] px-4 py-2.5 rounded-xl font-extrabold text-sm lg:text-base transition flex items-center justify-center gap-2 bg-amber-50/80 text-stone-700 hover:bg-amber-100 border border-amber-200/70';
       });
+
+      document.querySelectorAll('.mobile-tab-btn').forEach(b => {
+        const isActive = b.dataset.tab === targetTab;
+        b.className = isActive
+          ? 'mobile-tab-btn active flex flex-col items-center justify-center py-1.5 rounded-xl bg-[#5E1914] text-white transition relative'
+          : 'mobile-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-stone-700 hover:bg-amber-50 transition relative';
+      });
+
+      ['dashboard', 'contributions', 'expenses', 'reports'].forEach(secId => {
+        $(secId).classList.toggle('hidden', secId !== targetTab);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.tab-btn, .mobile-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
 
     function today() {
@@ -1144,7 +1215,7 @@ service cloud.firestore {
         </div>
         <div class="sm:col-span-4">
           <label class="block text-xs font-extrabold uppercase text-stone-600 mb-1">Amount (₹)</label>
-          <input class="allocAmount w-full min-h-[44px] px-3 py-2 rounded-lg border border-stone-300 text-sm font-bold" type="number" min="0.01" step="0.01" placeholder="0" value="${esc(amount)}" />
+          <input class="allocAmount w-full min-h-[44px] px-3 py-2 rounded-lg border border-stone-300 text-sm font-bold" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="0" value="${esc(amount)}" />
         </div>
         <div class="sm:col-span-1 flex justify-end">
           <button type="button" aria-label="Remove row" class="w-full sm:w-11 min-h-[44px] rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 font-black text-lg transition">×</button>
@@ -1193,9 +1264,9 @@ service cloud.firestore {
       const el = $('allocationTotal');
       el.textContent = `Allocated: ${fmt(total)} / ${fmt(amt)}`;
       if (amt > 0 && Math.abs(total - amt) < 0.005) {
-        el.className = 'text-sm sm:text-base font-extrabold px-3 py-1 rounded-lg bg-emerald-100 text-emerald-900 border border-emerald-300';
+        el.className = 'text-xs sm:text-base font-extrabold px-3 py-1 rounded-lg bg-emerald-100 text-emerald-900 border border-emerald-300';
       } else {
-        el.className = 'text-sm sm:text-base font-extrabold px-3 py-1 rounded-lg bg-rose-100 text-rose-900 border border-rose-300';
+        el.className = 'text-xs sm:text-base font-extrabold px-3 py-1 rounded-lg bg-rose-100 text-rose-900 border border-rose-300';
       }
     }
 
@@ -1297,11 +1368,11 @@ service cloud.firestore {
       const p = pct(value, total);
       return `
         <div class="space-y-1.5">
-          <div class="flex items-center justify-between gap-2 text-sm sm:text-base">
-            <span class="font-bold text-stone-800">${esc(label)}</span>
-            <span class="font-extrabold text-stone-900 whitespace-nowrap">${fmt(value)} <span class="text-xs font-semibold text-stone-500">(${p.toFixed(1)}%)</span></span>
+          <div class="flex items-center justify-between gap-2 text-xs sm:text-sm md:text-base">
+            <span class="font-bold text-stone-800 truncate">${esc(label)}</span>
+            <span class="font-extrabold text-stone-900 whitespace-nowrap shrink-0">${fmt(value)} <span class="text-xs font-semibold text-stone-500">(${p.toFixed(1)}%)</span></span>
           </div>
-          <div class="w-full h-3.5 rounded-full bg-stone-200/80 overflow-hidden">
+          <div class="w-full h-3 sm:h-3.5 rounded-full bg-stone-200/80 overflow-hidden">
             <div class="h-full rounded-full ${colorClass} transition-all duration-500" style="width:${Math.min(100, p)}%"></div>
           </div>
         </div>
@@ -1311,7 +1382,7 @@ service cloud.firestore {
     function renderExpenseDonutSVG(expenseMap, totalOut) {
       const entries = Object.entries(expenseMap).sort((a, b) => b[1] - a[1]);
       if (!entries.length || totalOut <= 0) {
-        return `<div class="text-center py-10 text-stone-400 font-semibold">No expenses recorded yet to chart.</div>`;
+        return `<div class="text-center py-8 sm:py-10 text-stone-400 text-sm font-semibold">No expenses recorded yet to chart.</div>`;
       }
 
       const radius = 64;
@@ -1342,15 +1413,15 @@ service cloud.firestore {
       }).join('');
 
       return `
-        <div class="flex flex-col sm:flex-row lg:flex-col items-center gap-5 w-full">
-          <div class="relative w-44 h-44 shrink-0">
+        <div class="flex flex-col sm:flex-row md:flex-col items-center gap-4 sm:gap-5 w-full">
+          <div class="relative w-36 h-36 sm:w-44 sm:h-44 shrink-0">
             <svg viewBox="0 0 180 180" class="w-full h-full -rotate-90">
               <circle cx="90" cy="90" r="${radius}" fill="transparent" stroke="#F1F5F9" stroke-width="24" />
               ${segments}
             </svg>
             <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
-              <span class="text-[11px] font-bold uppercase text-stone-500">Spent</span>
-              <span class="text-sm font-black text-rose-700 px-2">${fmt(totalOut)}</span>
+              <span class="text-[10px] sm:text-[11px] font-bold uppercase text-stone-500">Spent</span>
+              <span class="text-xs sm:text-sm font-black text-rose-700 px-2">${fmt(totalOut)}</span>
             </div>
           </div>
           <div class="w-full space-y-2">${legend}</div>
@@ -1362,21 +1433,21 @@ service cloud.firestore {
       const donors = groupedDonors();
       const total = sum(contributions);
       if (!donors.length) {
-        return `<div class="py-8 text-center text-stone-500 font-medium">No contributions recorded yet.</div>`;
+        return `<div class="py-8 text-center text-stone-500 text-sm font-medium">No contributions recorded yet.</div>`;
       }
       return donors.slice(0, limit).map((d, i) => {
         const medal = ['🥇', '🥈', '🥉'][i] || '🏅';
-        const rowBg = i === 0 ? 'bg-amber-50/70 px-3 rounded-xl' : '';
+        const rowBg = i === 0 ? 'bg-amber-50/70 px-2.5 sm:px-3 rounded-xl' : '';
         return `
-          <div class="py-3.5 flex items-center justify-between gap-3 ${rowBg}">
-            <div class="flex items-center gap-3 min-w-0">
-              <span class="text-2xl shrink-0">${medal}</span>
+          <div class="py-3 sm:py-3.5 flex items-center justify-between gap-2.5 sm:gap-3 ${rowBg}">
+            <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+              <span class="text-xl sm:text-2xl shrink-0">${medal}</span>
               <div class="min-w-0">
-                <p class="font-extrabold text-stone-900 text-base truncate">${esc(d.name)}</p>
-                <p class="text-xs sm:text-sm text-stone-600">${d.count} contribution${d.count === 1 ? '' : 's'} · ${pct(d.total, total).toFixed(1)}% of total</p>
+                <p class="font-extrabold text-stone-900 text-sm sm:text-base truncate">${esc(d.name)}</p>
+                <p class="text-xs text-stone-600">${d.count} contribution${d.count === 1 ? '' : 's'} · ${pct(d.total, total).toFixed(1)}%</p>
               </div>
             </div>
-            <span class="font-black text-emerald-700 text-base sm:text-lg whitespace-nowrap">${fmt(d.total)}</span>
+            <span class="font-black text-emerald-700 text-sm sm:text-base lg:text-lg whitespace-nowrap shrink-0">${fmt(d.total)}</span>
           </div>
         `;
       }).join('');
@@ -1390,6 +1461,8 @@ service cloud.firestore {
 
       $('tabCountContrib').textContent = contributions.length;
       $('tabCountExpense').textContent = expenses.length;
+      $('mobileCountContrib').textContent = contributions.length;
+      $('mobileCountExpense').textContent = expenses.length;
 
       $('totalIncome').textContent = fmt(income);
       $('contributionCount').textContent = `${contributions.length} contribution${contributions.length === 1 ? '' : 's'}`;
@@ -1397,16 +1470,16 @@ service cloud.firestore {
       $('expenseCount').textContent = `${expenses.length} expense${expenses.length === 1 ? '' : 's'}`;
 
       $('balance').textContent = fmt(bal);
-      $('balance').className = `text-2xl sm:text-3xl font-black mt-3 break-words ${bal < 0 ? 'text-rose-700' : 'text-emerald-700'}`;
+      $('balance').className = `text-xl sm:text-2xl lg:text-3xl font-black mt-2 sm:mt-3 break-words ${bal < 0 ? 'text-rose-700' : 'text-emerald-700'}`;
       $('donorCount').textContent = groupedDonors().length;
 
       const statusBadge = $('balanceStatusBadge');
       if (bal >= 0) {
         statusBadge.innerHTML = '✅ Surplus Balance / கையிருப்பு';
-        statusBadge.className = 'inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-extrabold bg-emerald-100 text-emerald-900 border border-emerald-300';
+        statusBadge.className = 'inline-flex items-center gap-1.5 px-3 sm:px-4 py-1 sm:py-1.5 rounded-full text-xs sm:text-sm font-extrabold bg-emerald-100 text-emerald-900 border border-emerald-300';
       } else {
         statusBadge.innerHTML = '⚠️ Deficit / பற்றாக்குறை';
-        statusBadge.className = 'inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-extrabold bg-rose-100 text-rose-900 border border-rose-300';
+        statusBadge.className = 'inline-flex items-center gap-1.5 px-3 sm:px-4 py-1 sm:py-1.5 rounded-full text-xs sm:text-sm font-extrabold bg-rose-100 text-rose-900 border border-rose-300';
       }
 
       const maxScale = Math.max(income, out, 1);
@@ -1419,13 +1492,13 @@ service cloud.firestore {
       const specificAmt = Math.max(0, income - generalAmt);
 
       $('fundSplitCards').innerHTML = `
-        <div class="p-3.5 rounded-xl bg-blue-50/80 border border-blue-200">
-          <span class="text-xs font-extrabold uppercase text-blue-800">General Fund (பொது நிதி)</span>
-          <p class="text-lg font-black text-blue-950 mt-0.5">${fmt(generalAmt)} <span class="text-xs font-bold text-blue-700">(${pct(generalAmt, income).toFixed(1)}%)</span></p>
+        <div class="p-3 sm:p-3.5 rounded-xl bg-blue-50/80 border border-blue-200">
+          <span class="text-[11px] sm:text-xs font-extrabold uppercase text-blue-800">General Fund (பொது நிதி)</span>
+          <p class="text-base sm:text-lg font-black text-blue-950 mt-0.5">${fmt(generalAmt)} <span class="text-xs font-bold text-blue-700">(${pct(generalAmt, income).toFixed(1)}%)</span></p>
         </div>
-        <div class="p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-200">
-          <span class="text-xs font-extrabold uppercase text-emerald-800">Purpose Ubayam (குறிப்பிட்ட உபயம்)</span>
-          <p class="text-lg font-black text-emerald-950 mt-0.5">${fmt(specificAmt)} <span class="text-xs font-bold text-emerald-700">(${pct(specificAmt, income).toFixed(1)}%)</span></p>
+        <div class="p-3 sm:p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-200">
+          <span class="text-[11px] sm:text-xs font-extrabold uppercase text-emerald-800">Purpose Ubayam (குறிப்பிட்ட உபயம்)</span>
+          <p class="text-base sm:text-lg font-black text-emerald-950 mt-0.5">${fmt(specificAmt)} <span class="text-xs font-bold text-emerald-700">(${pct(specificAmt, income).toFixed(1)}%)</span></p>
         </div>
       `;
 
@@ -1435,14 +1508,15 @@ service cloud.firestore {
       $('topDonors').innerHTML = donorLeaderboardHTML(5);
       $('dashboardCategories').innerHTML = Object.keys(ec).length
         ? Object.entries(ec).sort((a, b) => b[1] - a[1]).map(([k, v]) => progressBarHTML(k, v, out, 'bg-rose-600')).join('')
-        : '<div class="py-8 text-center text-stone-500 font-medium">No expenses recorded yet.</div>';
+        : '<div class="py-8 text-center text-stone-500 text-sm font-medium">No expenses recorded yet.</div>';
 
       $('dashboardSponsors').innerHTML = Object.keys(ga).length
         ? Object.entries(ga).sort((a, b) => b[1] - a[1]).map(([k, v]) =>
             progressBarHTML(k, v, income, k === 'General Fund' ? 'bg-blue-600' : 'bg-[#D95D14]')
           ).join('')
-        : '<div class="col-span-2 py-6 text-center text-stone-500 font-medium">No sponsorship allocations recorded yet.</div>';
+        : '<div class="col-span-2 py-6 text-center text-stone-500 text-sm font-medium">No sponsorship allocations recorded yet.</div>';
 
+      /* --- CONTRIBUTIONS REGISTER (Mobile Cards + Tablet/Desktop Table) --- */
       const cQuery = ($('contribSearch')?.value || '').trim().toLowerCase();
       const cPurpose = $('contribPurposeFilter')?.value || '';
       const filteredContribs = [...contributions]
@@ -1457,26 +1531,64 @@ service cloud.firestore {
           return matchesText && matchesPurpose;
         });
 
+      $('contributionMobileCards').innerHTML = filteredContribs.length
+        ? filteredContribs.map(c => `
+          <div class="rounded-2xl border border-amber-200 bg-amber-50/30 p-3.5 space-y-2.5 shadow-xs">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-2 py-0.5 rounded-full bg-amber-100 text-[#7C2618] font-extrabold text-[11px]">${esc(c.receipt)}</span>
+                  <span class="text-xs text-stone-500 font-semibold">${esc(c.date)}</span>
+                </div>
+                <p class="font-extrabold text-stone-900 text-base mt-1 break-words">${esc(c.name)}</p>
+                ${c.phone ? `<p class="text-xs text-stone-600">📞 ${esc(c.phone)}</p>` : ''}
+              </div>
+              <div class="text-right shrink-0">
+                <p class="font-black text-emerald-700 text-lg">${fmt(c.amount)}</p>
+                <span class="inline-block mt-0.5 px-2 py-0.5 rounded-md bg-stone-100 text-stone-700 font-bold text-[11px]">${esc(c.method)}</span>
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-white border border-stone-200/80 px-3 py-2 text-xs text-stone-700 space-y-1">
+              ${(c.allocations || []).map(a => `<div class="flex justify-between gap-2"><span class="font-semibold">${esc(a.purpose)}</span><span class="font-extrabold text-stone-900">${fmt(a.amount)}</span></div>`).join('')}
+            </div>
+
+            ${c.note ? `<p class="text-xs text-amber-900 italic">📝 ${esc(c.note)}</p>` : ''}
+
+            <div class="flex items-center gap-2 pt-1">
+              <button type="button" onclick="receiptById(${c.id})" class="flex-1 min-h-[42px] px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-[#5E1914] font-extrabold text-xs transition flex items-center justify-center gap-1.5">
+                🧾 View Receipt
+              </button>
+              ${editable ? `
+                <button type="button" onclick="confirmDeleteContribution(${c.id})" class="min-h-[42px] px-3.5 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 font-extrabold text-xs transition">
+                  🗑️ Delete
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        `).join('')
+        : `<div class="py-8 text-center text-stone-500 text-sm font-medium">No matching contribution records found.</div>`;
+
       $('contributionRows').innerHTML = filteredContribs.length
         ? filteredContribs.map(c => `
           <tr class="hover:bg-amber-50/40 transition">
-            <td class="py-3.5 px-4 whitespace-nowrap">
+            <td class="py-3.5 px-3 lg:px-4 whitespace-nowrap">
               <span class="inline-block px-2.5 py-1 rounded-full bg-amber-100 text-[#7C2618] font-extrabold text-xs">${esc(c.receipt)}</span>
             </td>
-            <td class="py-3.5 px-4">
+            <td class="py-3.5 px-3 lg:px-4">
               <div class="font-extrabold text-stone-900">${esc(c.name)}</div>
               ${c.phone ? `<div class="text-xs text-stone-500">${esc(c.phone)}</div>` : ''}
               ${c.note ? `<div class="text-xs text-amber-800 italic mt-0.5">${esc(c.note)}</div>` : ''}
             </td>
-            <td class="py-3.5 px-4 whitespace-nowrap text-stone-700 font-medium">${esc(c.date)}</td>
-            <td class="py-3.5 px-4 whitespace-nowrap font-black text-emerald-700 text-base">${fmt(c.amount)}</td>
-            <td class="py-3.5 px-4 text-xs sm:text-sm text-stone-700 space-y-0.5">
+            <td class="py-3.5 px-3 lg:px-4 whitespace-nowrap text-stone-700 font-medium">${esc(c.date)}</td>
+            <td class="py-3.5 px-3 lg:px-4 whitespace-nowrap font-black text-emerald-700 text-base">${fmt(c.amount)}</td>
+            <td class="py-3.5 px-3 lg:px-4 text-xs lg:text-sm text-stone-700 space-y-0.5">
               ${(c.allocations || []).map(a => `<div><span class="font-bold">${esc(a.purpose)}:</span> ${fmt(a.amount)}</div>`).join('')}
             </td>
-            <td class="py-3.5 px-4 whitespace-nowrap">
+            <td class="py-3.5 px-3 lg:px-4 whitespace-nowrap">
               <span class="px-2.5 py-1 rounded-lg bg-stone-100 text-stone-700 font-bold text-xs">${esc(c.method)}</span>
             </td>
-            <td class="py-3.5 px-4 whitespace-nowrap text-right space-x-1.5 no-print">
+            <td class="py-3.5 px-3 lg:px-4 whitespace-nowrap text-right space-x-1.5 no-print">
               <button type="button" onclick="receiptById(${c.id})"
                 class="min-h-[38px] px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-[#5E1914] font-extrabold text-xs transition">
                 🧾 Receipt
@@ -1492,6 +1604,7 @@ service cloud.firestore {
         `).join('')
         : `<tr><td colspan="7" class="py-8 text-center text-stone-500 font-medium">No matching contribution records found.</td></tr>`;
 
+      /* --- EXPENSES REGISTER (Mobile Cards + Tablet/Desktop Table) --- */
       const eQuery = ($('expenseSearch')?.value || '').trim().toLowerCase();
       const eCat = $('expenseCategoryFilter')?.value || '';
       const filteredExpenses = [...expenses]
@@ -1505,20 +1618,49 @@ service cloud.firestore {
           return matchesText && matchesCat;
         });
 
+      $('expenseMobileCards').innerHTML = filteredExpenses.length
+        ? filteredExpenses.map(x => `
+          <div class="rounded-2xl border border-rose-200 bg-rose-50/25 p-3.5 space-y-2 shadow-xs">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-900 font-bold text-[11px]">${esc(x.category)}</span>
+                  <span class="text-xs text-stone-500 font-semibold">${esc(x.date)}</span>
+                </div>
+                <p class="font-extrabold text-stone-900 text-base mt-1 break-words">${esc(x.item)}</p>
+                ${x.vendor ? `<p class="text-xs text-stone-600">🏪 ${esc(x.vendor)}</p>` : ''}
+              </div>
+              <div class="text-right shrink-0">
+                <p class="font-black text-rose-700 text-lg">${fmt(x.amount)}</p>
+                <span class="inline-block mt-0.5 px-2 py-0.5 rounded-md bg-stone-100 text-stone-700 font-bold text-[11px]">${esc(x.method || 'Cash')}</span>
+              </div>
+            </div>
+            ${x.note ? `<p class="text-xs text-stone-600 italic">📝 ${esc(x.note)}</p>` : ''}
+            ${editable ? `
+              <div class="pt-1 flex justify-end">
+                <button type="button" onclick="confirmDeleteExpense(${x.id})" class="min-h-[40px] px-3.5 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 font-extrabold text-xs transition">
+                  🗑️ Delete Expense
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        `).join('')
+        : `<div class="py-8 text-center text-stone-500 text-sm font-medium">No matching expense records found.</div>`;
+
       $('expenseRows').innerHTML = filteredExpenses.length
         ? filteredExpenses.map(x => `
           <tr class="hover:bg-rose-50/30 transition">
-            <td class="py-3.5 px-4 whitespace-nowrap text-stone-700 font-medium">${esc(x.date)}</td>
-            <td class="py-3.5 px-4">
+            <td class="py-3.5 px-3 lg:px-4 whitespace-nowrap text-stone-700 font-medium">${esc(x.date)}</td>
+            <td class="py-3.5 px-3 lg:px-4">
               <div class="font-extrabold text-stone-900">${esc(x.item)}</div>
               ${x.note ? `<div class="text-xs text-stone-500 mt-0.5">${esc(x.note)}</div>` : ''}
             </td>
-            <td class="py-3.5 px-4 text-stone-700">${esc(x.vendor || '—')}</td>
-            <td class="py-3.5 px-4 whitespace-nowrap">
+            <td class="py-3.5 px-3 lg:px-4 text-stone-700">${esc(x.vendor || '—')}</td>
+            <td class="py-3.5 px-3 lg:px-4 whitespace-nowrap">
               <span class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-900 border border-rose-200 font-bold text-xs">${esc(x.category)}</span>
             </td>
-            <td class="py-3.5 px-4 whitespace-nowrap font-black text-rose-700 text-base">${fmt(x.amount)}</td>
-            <td class="py-3.5 px-4 whitespace-nowrap text-right no-print">
+            <td class="py-3.5 px-3 lg:px-4 whitespace-nowrap font-black text-rose-700 text-base">${fmt(x.amount)}</td>
+            <td class="py-3.5 px-3 lg:px-4 whitespace-nowrap text-right no-print">
               ${editable ? `
                 <button type="button" onclick="confirmDeleteExpense(${x.id})"
                   class="min-h-[38px] px-3 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 font-extrabold text-xs transition">
@@ -1533,22 +1675,22 @@ service cloud.firestore {
       $('donorReport').innerHTML = donorLeaderboardHTML(500);
       $('sponsorReport').innerHTML = Object.keys(ga).length
         ? Object.entries(ga).sort((a, b) => b[1] - a[1]).map(([k, v]) => progressBarHTML(k, v, income, 'bg-emerald-600')).join('')
-        : '<div class="py-6 text-center text-stone-500">No sponsorship data.</div>';
+        : '<div class="py-6 text-center text-stone-500 text-sm">No sponsorship data.</div>';
       $('expenseReport').innerHTML = Object.keys(ec).length
         ? Object.entries(ec).sort((a, b) => b[1] - a[1]).map(([k, v]) => progressBarHTML(k, v, out, 'bg-rose-600')).join('')
-        : '<div class="py-6 text-center text-stone-500">No expense data.</div>';
+        : '<div class="py-6 text-center text-stone-500 text-sm">No expense data.</div>';
 
       $('generalReport').innerHTML = `
-        <div class="flex justify-between py-1.5 border-b border-stone-100"><span>General Fund Contributions:</span><strong>${fmt(generalAmt)} (${pct(generalAmt, income).toFixed(1)}%)</strong></div>
-        <div class="flex justify-between py-1.5 border-b border-stone-100"><span>Purpose-Specific Ubayam:</span><strong>${fmt(specificAmt)} (${pct(specificAmt, income).toFixed(1)}%)</strong></div>
-        <div class="flex justify-between py-1.5"><span>Total Collection:</span><strong class="text-emerald-700">${fmt(income)}</strong></div>
+        <div class="flex justify-between gap-2 py-1.5 border-b border-stone-100"><span>General Fund Contributions:</span><strong class="text-right">${fmt(generalAmt)} (${pct(generalAmt, income).toFixed(1)}%)</strong></div>
+        <div class="flex justify-between gap-2 py-1.5 border-b border-stone-100"><span>Purpose-Specific Ubayam:</span><strong class="text-right">${fmt(specificAmt)} (${pct(specificAmt, income).toFixed(1)}%)</strong></div>
+        <div class="flex justify-between gap-2 py-1.5"><span>Total Collection:</span><strong class="text-emerald-700">${fmt(income)}</strong></div>
       `;
 
       $('financialSummary').innerHTML = `
-        <div class="flex justify-between py-1.5 border-b border-stone-100"><span>Total Contributions (வரவு):</span><strong class="text-emerald-700">${fmt(income)}</strong></div>
-        <div class="flex justify-between py-1.5 border-b border-stone-100"><span>Total Expenses (செலவு):</span><strong class="text-rose-700">${fmt(out)}</strong></div>
-        <div class="flex justify-between py-1.5 border-b border-stone-100"><span>Net Available Balance:</span><strong class="${bal < 0 ? 'text-rose-700' : 'text-emerald-700'} text-lg">${fmt(bal)}</strong></div>
-        <div class="flex justify-between py-1.5"><span>Total Unique Devotees:</span><strong>${groupedDonors().length}</strong></div>
+        <div class="flex justify-between gap-2 py-1.5 border-b border-stone-100"><span>Total Contributions (வரவு):</span><strong class="text-emerald-700">${fmt(income)}</strong></div>
+        <div class="flex justify-between gap-2 py-1.5 border-b border-stone-100"><span>Total Expenses (செலவு):</span><strong class="text-rose-700">${fmt(out)}</strong></div>
+        <div class="flex justify-between gap-2 py-1.5 border-b border-stone-100"><span>Net Available Balance:</span><strong class="${bal < 0 ? 'text-rose-700' : 'text-emerald-700'} text-base sm:text-lg">${fmt(bal)}</strong></div>
+        <div class="flex justify-between gap-2 py-1.5"><span>Total Unique Devotees:</span><strong>${groupedDonors().length}</strong></div>
       `;
     }
 
@@ -1582,25 +1724,25 @@ service cloud.firestore {
     function showReceiptModal(c) {
       currentReceiptObj = c;
       $('receiptModalContent').innerHTML = `
-        <div class="border-2 border-[#D95D14] rounded-2xl p-5 sm:p-7 bg-[#FFFDF9] text-stone-900">
-          <div class="text-center border-b-2 border-dashed border-amber-300 pb-4">
-            <div class="text-2xl mb-1">🙏 🪔 🙏</div>
-            <h2 class="text-xl sm:text-2xl font-black text-[#5E1914]">ஸ்ரீ ஓம் சக்தி விநாயகர் கோவில்</h2>
-            <h3 class="text-lg font-extrabold text-[#D95D14]">Om Sakthi Vinayagar Temple</h3>
-            <p class="text-xs sm:text-sm font-bold text-stone-600 mt-1">Official Poojai Contribution Receipt · 20 December 2026</p>
+        <div class="border-2 border-[#D95D14] rounded-2xl p-4 sm:p-7 bg-[#FFFDF9] text-stone-900">
+          <div class="text-center border-b-2 border-dashed border-amber-300 pb-3.5 sm:pb-4">
+            <div class="text-xl sm:text-2xl mb-1">🙏 🪔 🙏</div>
+            <h2 class="text-lg sm:text-2xl font-black text-[#5E1914]">ஸ்ரீ ஓம் சக்தி விநாயகர் கோவில்</h2>
+            <h3 class="text-base sm:text-lg font-extrabold text-[#D95D14]">Om Sakthi Vinayagar Temple</h3>
+            <p class="text-[11px] sm:text-sm font-bold text-stone-600 mt-1">Official Poojai Contribution Receipt · 20 December 2026</p>
           </div>
 
-          <div class="grid grid-cols-2 gap-3 py-4 text-sm border-b border-stone-200">
+          <div class="grid grid-cols-2 gap-2.5 sm:gap-3 py-3.5 sm:py-4 text-xs sm:text-sm border-b border-stone-200">
             <div><span class="text-stone-500 font-semibold">Receipt No:</span> <strong class="text-[#5E1914]">${esc(c.receipt)}</strong></div>
             <div class="text-right"><span class="text-stone-500 font-semibold">Date:</span> <strong>${esc(c.date)}</strong></div>
-            <div class="col-span-2"><span class="text-stone-500 font-semibold">Received From:</span> <strong class="text-base">${esc(c.name)}</strong></div>
+            <div class="col-span-2"><span class="text-stone-500 font-semibold">Received From:</span> <strong class="text-sm sm:text-base">${esc(c.name)}</strong></div>
             <div><span class="text-stone-500 font-semibold">Mobile:</span> <strong>${esc(c.phone || '—')}</strong></div>
             <div class="text-right"><span class="text-stone-500 font-semibold">Mode:</span> <strong>${esc(c.method)}</strong></div>
           </div>
 
-          <div class="py-4">
-            <p class="text-xs font-extrabold uppercase tracking-wider text-stone-500 mb-2">Contribution Purpose Allocation</p>
-            <table class="w-full text-sm">
+          <div class="py-3.5 sm:py-4">
+            <p class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-stone-500 mb-2">Contribution Purpose Allocation</p>
+            <table class="w-full text-xs sm:text-sm">
               <tbody>
                 ${(c.allocations || []).map(a => `
                   <tr class="border-b border-stone-100">
@@ -1612,19 +1754,19 @@ service cloud.firestore {
             </table>
           </div>
 
-          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 flex items-center justify-between">
-            <span class="font-extrabold text-emerald-950 text-base">Total Received</span>
-            <span class="text-2xl font-black text-emerald-700">${fmt(c.amount)}</span>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 sm:p-4 flex items-center justify-between">
+            <span class="font-extrabold text-emerald-950 text-sm sm:text-base">Total Received</span>
+            <span class="text-xl sm:text-2xl font-black text-emerald-700">${fmt(c.amount)}</span>
           </div>
 
           ${c.note ? `<p class="text-xs text-stone-600 mt-3"><strong>Note:</strong> ${esc(c.note)}</p>` : ''}
 
-          <div class="mt-6 pt-4 border-t border-dashed border-stone-300 flex items-end justify-between text-xs text-stone-600">
+          <div class="mt-5 sm:mt-6 pt-4 border-t border-dashed border-stone-300 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-xs text-stone-600">
             <div>
               <p class="font-semibold text-stone-800">Thank you for your generous devotion.</p>
               <p>May Lord Sri Vinayagar bless you and your family.</p>
             </div>
-            <div class="text-right">
+            <div class="text-right self-end">
               <div class="w-32 border-b border-stone-400 mb-1"></div>
               <span class="font-bold">Committee Sign</span>
             </div>
@@ -1688,8 +1830,8 @@ service cloud.firestore {
       const csv = [
         keys.join(','),
         ...flat.map(r => keys.map(k => '"' + String(r[k] ?? '').replace(/"/g, '""') + '"').join(','))
-      ].join('\r\n');
-      const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' });
+      ].join('\\r\\n');
+      const blob = new Blob(['\\ufeff' + csv], { type: 'text/csv;charset=utf-8' });
       downloadBlob(blob, `vinayagar-${type}-2026.csv`);
     };
 
@@ -1756,4 +1898,9 @@ service cloud.firestore {
     initFirebaseBackend();
   </script>
 </body>
-</html>
+</html>'''
+
+with open('index.html', 'w', encoding='utf-8') as f:
+    f.write(responsive_html)
+
+print("Responsive index.html saved. Length:", len(responsive_html))
