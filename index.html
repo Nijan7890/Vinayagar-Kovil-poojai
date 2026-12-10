@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ஸ்ரீ விநாயகர் கோவில் | Sri Vinayagar Kovil – Poojai Accounts 2026</title>
+  <title>ஸ்ரீ ஓம் சக்தி விநாயகர் கோவில் | Om Sakthi Vinayagar Temple – Poojai Accounts 2026</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
@@ -1688,9 +1688,8 @@ service cloud.firestore {
       const csv = [
         keys.join(','),
         ...flat.map(r => keys.map(k => '"' + String(r[k] ?? '').replace(/"/g, '""') + '"').join(','))
-      ].join('
-');
-      const blob = new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' });
+      ].join('\r\n');
+      const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' });
       downloadBlob(blob, `vinayagar-${type}-2026.csv`);
     };
 
